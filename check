@@ -1,0 +1,32 @@
+#!/bin/sh
+# Run one incremental Lake build, then check the expanded statement.
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+  "") audit=no ;;
+  --audit) audit=yes ;;
+  --clean) audit=yes ;;
+  --help|-h) echo 'Usage: ./check [--audit | --clean]'; exit 0 ;;
+  *) echo 'Usage: ./check [--audit | --clean]' >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+  echo 'Usage: ./check [--audit | --clean]' >&2
+  exit 2
+fi
+if [ "${1:-}" = --clean ]; then
+  lake clean aks
+fi
+if ! lake build; then
+  echo 'PROOFS FAILED' >&2
+  echo 'MAIN UNVERIFIED' >&2
+  exit 1
+fi
+echo 'PROOFS PASS'
+if ! lake env lean -DwarningAsError=true Checks/Statement.lean; then
+  echo 'MAIN FAILED' >&2
+  exit 1
+fi
+echo 'MAIN PASS: AKSChecks.Trees.alon_krivelevich_sudakov'
+if [ "$audit" = yes ]; then
+  lake env lean -DwarningAsError=true Checks/Audit.lean
+fi

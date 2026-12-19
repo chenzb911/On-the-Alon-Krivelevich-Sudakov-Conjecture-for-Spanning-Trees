@@ -1,0 +1,23 @@
+Source snapshot: ef9cfbabbe36cb00242acac990071eb3cfce00de72978c3301a667288efc5329
+Mode: incremental
+Verification script SHA-256: 8c69af010ba2146f71fb3a17ca1dbb1ab072e8220179a5109ab1e776cfe317b8
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Build context: 5758197e00065ccaad8b989eaeb392bb67f7296b958ee47df1bf40d9c8e1863a
+Manuscript SHA-256: 1c86c4ba79ee883ddc5fcd4bbefa983d392c52619dc1df8e38c0d1b3f53bb2fa
+Proof policy: warnings as errors, no placeholders or added axioms.
+Lean command: lean -DwarningAsError=true -o STAGE/NAME.olean NAME.lean
+BUILD compiled=0 reused=211 target_modules=0
+PROOFS PASS: 211 modules, 1284 named proofs.
+AXIOMS CACHED: same source and build context as last full audit.
+DIRECT-PROOFS 1
+MAIN PASS: AKSChecks.Trees.alon_krivelevich_sudakov
+Elapsed: 0.47s
+Exit code: 0
+Project snapshot: ef9cfbabbe36cb00242acac990071eb3cfce00de72978c3301a667288efc5329
+Testing 211 modules and 1284 named proofs in a copy.
+Unchanged BUILD compiled=0 reused=211 target_modules=0 modules: none
+Changed source BUILD compiled=17 reused=194 target_modules=17 modules: ActualCumulant, BlockIntegral, BlockSets, BlockSplit, BlockStages, BlockTests, CanonicalPairs, LayerCoefficient, LayerFunctions, LayerIdentity, LayerQuotient, LayerSteps, ManyWitnesses, RealizedSplices, SampleAssembly, SpanningTrees, StagedSum
+Invalid source rejected. Previous cache preserved.
+Restored source BUILD compiled=0 reused=211 target_modules=0 modules: none
+Missing artifact BUILD compiled=17 reused=194 target_modules=17 modules: ActualCumulant, BlockIntegral, BlockSets, BlockSplit, BlockStages, BlockTests, CanonicalPairs, LayerCoefficient, LayerFunctions, LayerIdentity, LayerQuotient, LayerSteps, ManyWitnesses, RealizedSplices, SampleAssembly, SpanningTrees, StagedSum
+Incremental regression checks passed.

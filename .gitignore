@@ -1,0 +1,12 @@
+.lake/
+.lean-cache/
+*.olean
+*.ilean
+*.olean.*
+*.ilean.*
+*.trace
+*.profraw
+__pycache__/
+.DS_Store
+.vscode/
+.idea/

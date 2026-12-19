@@ -1,0 +1,35 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      audit:
+        description: Audit all project theorems
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the proofs
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+          use-github-cache: "true"
+      - name: Check the expanded theorem statement
+        run: lake env lean -DwarningAsError=true Checks/Statement.lean
+      - name: Audit axiom dependencies
+        if: github.event_name == 'workflow_dispatch' && inputs.audit
+        run: lake env lean -DwarningAsError=true Checks/Audit.lean

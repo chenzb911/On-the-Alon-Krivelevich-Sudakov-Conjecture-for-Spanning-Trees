@@ -1,0 +1,58 @@
+name = "aks"
+defaultTargets = ["SpanningTrees"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "SpanningTrees"
+srcDir = "Proofs"
+leanOptions = { warningAsError = true }
+# Preserve the module names of the audited sources.
+roots = [
+  "AKSChecks", "Actions", "ActualCumulant", "Adaptive", "AllCuts",
+  "ArcCuts", "ArcGraph", "ArcHall", "ArcMatrices", "ArcSelection",
+  "ArcSpectrum", "ArmLaw", "BallNorm", "BlockIntegral", "BlockSets",
+  "BlockSplit", "BlockStages", "BlockTests", "BlockView", "BranchLaw",
+  "BranchPaths", "Bridge", "Cancellation", "CanonicalPairs", "Charges",
+  "ChildOrder", "Coefficient", "ColourChanges", "ColourClasses", "ColourCuts",
+  "ColourPerturbation", "ColourSample", "ColourSelection", "Completion", "ConditionalCut",
+  "ConditionedGrid", "Conditioning", "ConnectedCut", "CountCuts", "CoverBall",
+  "Cumulants", "CutBlocks", "CutCandidates", "CutInclusion", "CutLaw",
+  "CutScale", "CycleDegrees", "CycleEvents", "CycleKernelBound", "CycleKernels",
+  "CycleMarkov", "CycleMoments", "CycleReturn", "CycleRootBound", "CycleRouteSum",
+  "CycleShort", "CycleSupports", "CycleThreshold", "Cylinder", "DegreeCorrection",
+  "DrawCycles", "DrawDegrees", "DrawEvents", "DrawMoments", "DrawSelection",
+  "DrawSpace", "DyadicBlocks", "EdgeFamilies", "Eliminate", "Evaluation",
+  "Expansion", "Exposure", "Fees", "FiniteTypes", "FirstBound",
+  "ForestCodes", "ForestEstimate", "ForestParts", "ForestSize", "ForestTerms",
+  "Fork", "ForkAction", "ForkCost", "Geometry", "GridBall",
+  "GridBounds", "GridRounding", "GridTail", "Halving", "HalvingCharges",
+  "HalvingEvents", "HalvingIteration", "HalvingLoss", "HalvingNorm", "HalvingParameters",
+  "HalvingTail", "HeavyAlgebra", "HeavySum", "HostParameters", "IntervalTree",
+  "InverseMixing", "Kernels", "LayerCoefficient", "LayerFunctions", "LayerIdentity",
+  "LayerQuotient", "LayerRecursion", "LayerSteps", "Layered", "Ledger",
+  "Legality", "LevelSums", "LightDeviation", "LightHeavyGrid", "LightMoment",
+  "LightRectangles", "LightSum", "LightTail", "Lists", "LocalAvoid",
+  "MainReduction", "ManyWitnesses", "Marked", "Matches", "MeanGrid",
+  "Messages", "Monomials", "Multiplicity", "Offers", "OneWitness",
+  "Options", "Ordered", "OrientBlock", "PairEstimate", "Paired",
+  "PairedTheorem", "Panels", "Play", "Polar", "Polymer",
+  "PortRoute", "PortWord", "Ports", "Positions", "PreRegular",
+  "PreSparse", "PreciseHost", "Products", "Profile", "QuotientTerm",
+  "Radial", "RandomHalving", "RatioWeight", "Realization", "RealizedSplices",
+  "Reconstruct", "Records", "Reduction", "RegularFactor", "Remaining",
+  "Resample", "Residual", "RootPartition", "RootProduct", "Rooted",
+  "Routes", "SampleAssembly", "SampleReduction", "Sampling", "ScanSum",
+  "Scene", "Schedule", "SeedTree", "Seeds", "SegmentLaw",
+  "SharedLayout", "SharedTree", "Signatures", "SignedLevels", "Span",
+  "SpanningTrees", "SparseHost", "SparseSmall", "SpliceChains", "SpliceConnect",
+  "SpliceIntervals", "SpliceLabels", "SpliceTerms", "SpliceTree", "Splices",
+  "StagedSum", "Starts", "Stem", "Supply", "SupportDefs",
+  "SupportHalving", "SupportPairs", "SupportSum", "SupportWalk", "Switch",
+  "SwitchLaw", "Transfer", "TreeScan", "Trees", "TypeRealization",
+  "VerifiedHalving", "Views", "Walk", "WholeBlock", "Witness",
+  "Zones",
+]
