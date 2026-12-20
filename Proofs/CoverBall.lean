@@ -189,23 +189,18 @@ theorem row_sum (hn : 0 < n) (hd : 0 < d) (reg : H.IsRegularOfDegree d)
       · exact prob_nonneg _ hn _ _ _
     _ = 1 := prob_rows _ hd reg _
 
-theorem step_le (hn : 0 < n) (x y : State o H T) :
+theorem step_le (_hn : 0 < n) (x y : State o H T) :
     K d x y ≤ if x = y then 1/(n:ℝ) else 1/(d:ℝ) := by
   by_cases h : K d x y = 0
   · rw [h]; split <;> positivity
-  have he := incoming h
-  rw [K,if_pos he,prob,SimpleGraph.adjMatrix_apply]
-  by_cases h' : π x = π y
-  · have hxy : x = y := by
-      apply Subtype.ext
-      rw [← he,h']
-      exact if_pos rfl
-    subst x
+  rw [K, if_pos (incoming h), prob, SimpleGraph.adjMatrix_apply]
+  by_cases e : x = y
+  · subst x
     simp
-  rw [if_neg h',if_neg (show x ≠ y from fun ha => h' (congrArg π ha)),zero_div,add_zero]
+  rw [if_neg e]
   split
-  · exact mul_le_of_le_one_left (by positivity) (sub_le_self _ (constant_bounds hn).1)
-  · simp
+  · exact le_rfl
+  · rw [zero_div]; positivity
 
 end AKSChecks.Routes
 end

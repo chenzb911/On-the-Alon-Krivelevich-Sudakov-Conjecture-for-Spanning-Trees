@@ -1,0 +1,278 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Fresh project directory, no project build cache. Mathlib supplied by the local Lean 4.19 dependency cache.
+./check --clean
+✔ [2/241] Built SingletonIntegral
+✔ [3/241] Built AKSChecks
+✔ [4/241] Built IntegralPositive
+✔ [5/241] Built Polymer
+✔ [6/241] Built Geometry
+✔ [7/241] Built Trees
+✔ [8/241] Built Polar
+✔ [9/241] Built Messages
+✔ [10/241] Built DeletionBounds
+✔ [11/241] Built Schedule
+✔ [12/241] Built Coefficient
+✔ [13/241] Built Sampling
+✔ [14/241] Built Paired
+✔ [15/241] Built Records
+✔ [16/241] Built Walk
+✔ [17/241] Built ForestIntegral
+✔ [18/241] Built Lists
+✔ [19/241] Built Fork
+✔ [20/241] Built Profile
+✔ [21/241] Built Expansion
+✔ [22/241] Built Exposure
+✔ [23/241] Built Marked
+✔ [24/241] Built Evaluation
+✔ [25/241] Built Supply
+✔ [26/241] Built Seeds
+✔ [27/241] Built Transfer
+✔ [28/241] Built Cylinder
+✔ [29/241] Built LocalAvoid
+✔ [30/241] Built Bridge
+✔ [31/241] Built Cumulants
+✔ [32/241] Built Adaptive
+✔ [33/241] Built Resample
+✔ [34/241] Built Cancellation
+✔ [35/241] Built Kernels
+✔ [36/241] Built Reduction
+✔ [37/241] Built LayerDeletion
+✔ [38/241] Built EdgeFamilies
+✔ [39/241] Built ForestParts
+✔ [40/241] Built LayerRecursion
+✔ [41/241] Built Eliminate
+✔ [42/241] Built Legality
+✔ [43/241] Built Routes
+✔ [44/241] Built GridBall
+✔ [45/241] Built RootPartition
+✔ [46/241] Built LayerPolynomial
+✔ [47/241] Built LayerIdentity
+✔ [48/241] Built SupportDefs
+✔ [49/241] Built CycleSupports
+✔ [50/241] Built GridRounding
+✔ [51/241] Built Monomials
+✔ [52/241] Built LayerCoefficient
+✔ [53/241] Built CycleReturn
+✔ [54/241] Built SupportWalk
+✔ [55/241] Built CycleKernels
+✔ [56/241] Built GridBounds
+✔ [57/241] Built Realization
+✔ [58/241] Built LayerSteps
+✔ [59/241] Built Halving
+✔ [60/241] Built CoverBall
+✔ [61/241] Built CycleShort
+✔ [62/241] Built Positions
+✔ [63/241] Built Rooted
+✔ [64/241] Built LayerFunctions
+✔ [65/241] Built CycleDegrees
+✔ [66/241] Built HalvingLoss
+✔ [67/241] Built Radial
+✔ [68/241] Built Layered
+✔ [69/241] Built Witness
+✔ [70/241] Built CycleRouteSum
+✔ [71/241] Built PortWord
+✔ [72/241] Built HalvingNorm
+✔ [73/241] Built ForestCodes
+✔ [74/241] Built CycleKernelBound
+✔ [75/241] Built Ports
+✔ [76/241] Built HalvingIteration
+✔ [77/241] Built SeedTree
+✔ [78/241] Built PreSparse
+✔ [79/241] Built ForestSize
+✔ [80/241] Built CutBlocks
+✔ [81/241] Built PreRegular
+✔ [82/241] Built TreeScan
+✔ [83/241] Built Switch
+✔ [84/241] Built ScanSum
+✔ [85/241] Built SwitchLaw
+✔ [86/241] Built Ordered
+✔ [87/241] Built PortRoute
+✔ [88/241] Built Residual
+✔ [89/241] Built Actions
+✔ [90/241] Built ArmLaw
+✔ [91/241] Built Reconstruct
+✔ [92/241] Built BranchLaw
+✔ [93/241] Built Play
+✔ [94/241] Built Completion
+✔ [95/241] Built Fees
+✔ [96/241] Built PairEstimate
+✔ [97/241] Built BranchPaths
+✔ [98/241] Built Stem
+✔ [99/241] Built ForkCost
+✔ [100/241] Built ForkAction
+✔ [101/241] Built Zones
+✔ [102/241] Built FirstBound
+✔ [103/241] Built BallNorm
+✔ [104/241] Built SegmentLaw
+✔ [105/241] Built Views
+✔ [106/241] Built Starts
+✔ [107/241] Built BlockView
+✔ [108/241] Built Matches
+✔ [109/241] Built Span
+✔ [110/241] Built Scene
+✔ [111/241] Built Charges
+✔ [112/241] Built Panels
+✔ [113/241] Built Multiplicity
+✔ [114/241] Built Options
+✔ [115/241] Built Offers
+✔ [116/241] Built Ledger
+✔ [117/241] Built PairedTheorem
+✔ [118/241] Built SharedTree
+✔ [119/241] Built SharedLayout
+✔ [120/241] Built RootProduct
+✔ [121/241] Built Products
+✔ [122/241] Built ForestTerms
+✔ [123/241] Built Signatures
+✔ [124/241] Built ForestEstimate
+✔ [125/241] Built FiniteTypes
+✔ [126/241] Built ArcHall
+✔ [127/241] Built IntegralTransfer
+✔ [128/241] Built HostParameters
+✔ [129/241] Built TypeRealization
+✔ [130/241] Built ArcSelection
+✔ [131/241] Built MainReduction
+✔ [132/241] Built IntervalTree
+✔ [133/241] Built ArcCuts
+✔ [134/241] Built IntegralReduction
+✔ [135/241] Built ChildOrder
+✔ [136/241] Built RegularFactor
+✔ [137/241] Built QuotientTerm
+✔ [138/241] Built ArcMatrices
+✔ [139/241] Built OrientBlock
+✔ [140/241] Built ArcGraph
+✔ [141/241] Built WholeBlock
+✔ [142/241] Built DrawSpace
+✔ [143/241] Built ArcSpectrum
+✔ [144/241] Built CycleEvents
+✔ [145/241] Built SparseHost
+✔ [146/241] Built DrawMoments
+✔ [147/241] Built CycleMoments
+✔ [148/241] Built SampleReduction
+✔ [149/241] Built ColourCuts
+✔ [150/241] Built LightMoment
+✔ [151/241] Built DrawDegrees
+✔ [152/241] Built CutInclusion
+✔ [153/241] Built CycleThreshold
+✔ [154/241] Built LightDeviation
+✔ [155/241] Built PreciseHost
+✔ [156/241] Built TiltLaw
+✔ [157/241] Built DrawCycles
+✔ [158/241] Built ColourClasses
+✔ [159/241] Built CycleMarkov
+✔ [160/241] Built OneWitness
+✔ [161/241] Built LightTail
+✔ [162/241] Built TiltWeights
+✔ [163/241] Built ColourSelection
+✔ [164/241] Built Splices
+✔ [165/241] Built Remaining
+✔ [166/241] Built DrawEvents
+✔ [167/241] Built CycleRootBound
+✔ [168/241] Built HalvingParameters
+✔ [169/241] Built TiltEdges
+✔ [170/241] Built LightRectangles
+✔ [171/241] Built ColourChanges
+✔ [172/241] Built SparseSmall
+✔ [173/241] Built BlockStages
+✔ [174/241] Built BlockSets
+✔ [175/241] Built SpliceChains
+✔ [176/241] Built Conditioning
+✔ [177/241] Built CanonicalPairs
+✔ [178/241] Built DyadicBlocks
+✔ [179/241] Built ColourPerturbation
+✔ [180/241] Built TiltDifference
+✔ [181/241] Built BlockSplit
+✔ [182/241] Built SpliceConnect
+✔ [183/241] Built HalvingTail
+✔ [184/241] Built CutCandidates
+✔ [185/241] Built CutLaw
+✔ [186/241] Built RatioWeight
+✔ [187/241] Built DegreeCorrection
+✔ [188/241] Built TiltPairs
+✔ [189/241] Built SpliceTree
+✔ [190/241] Built LightSum
+✔ [191/241] Built HalvingEvents
+✔ [192/241] Built RealizedSplices
+✔ [193/241] Built ColourSample
+✔ [194/241] Built SpliceIntervals
+✔ [195/241] Built LevelSums
+✔ [196/241] Built GridTail
+✔ [197/241] Built TiltVariance
+✔ [198/241] Built CutScale
+✔ [199/241] Built BlockIntegral
+✔ [200/241] Built HalvingCharges
+✔ [201/241] Built HeavyAlgebra
+✔ [202/241] Built StagedSum
+✔ [203/241] Built DrawSelection
+✔ [204/241] Built SpliceLabels
+✔ [205/241] Built TiltInduction
+✔ [206/241] Built BlockTests
+✔ [207/241] Built ConditionalCut
+✔ [208/241] Built RandomHalving
+✔ [209/241] Built HeavySum
+✔ [210/241] Built SpliceTerms
+✔ [211/241] Built ActualCumulant
+✔ [212/241] Built TiltMass
+✔ [213/241] Built SupportPairs
+✔ [214/241] Built SignedLevels
+✔ [215/241] Built MeanGrid
+✔ [216/241] Built LayerQuotient
+✔ [217/241] Built TiltTree
+✔ [218/241] Built SupportSum
+✔ [219/241] Built CountCuts
+✔ [220/241] Built TiltCycles
+✔ [221/241] Built LightHeavyGrid
+✔ [222/241] Built ManyWitnesses
+✔ [223/241] Built InverseMixing
+✔ [224/241] Built SupportHalving
+✔ [225/241] Built ConnectedCut
+✔ [226/241] Built TiltTail
+✔ [227/241] Built TiltRoot
+✔ [228/241] Built TiltComponent
+✔ [229/241] Built ConditionedGrid
+✔ [230/241] Built VerifiedHalving
+✔ [231/241] Built TiltCut
+✔ [232/241] Built AllCuts
+✔ [233/241] Built SampleAssembly
+✔ [234/241] Built TiltCount
+✔ [235/241] Built TiltSupport
+✔ [236/241] Built TiltBreach
+✔ [237/241] Built TiltAllCuts
+✔ [238/241] Built TiltSelect
+✔ [239/241] Built TiltSample
+✔ [240/241] Built SpanningTrees
+Build completed successfully.
+PROOFS PASS
+let_fun this := AKSChecks.Trees.alon_krivelevich_sudakov;
+this : ∃ C,
+  0 < C ∧
+    ∀ (Δ : ℕ),
+      2 ≤ Δ →
+        ∀ (n d : ℕ),
+          0 < d →
+            ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+              G.IsRegularOfDegree d →
+                (∀ (f : Fin n → ℝ),
+                    ∑ i, f i = 0 →
+                      ∑ i, (∑ j, SimpleGraph.adjMatrix ℝ G i j * f j) ^ 2 ≤ (↑d / (C * ↑Δ ^ 4)) ^ 2 * ∑ i, f i ^ 2) →
+                  ∀ (T : SimpleGraph (Fin n)) [inst : DecidableRel T.Adj],
+                    T.IsTree → (∀ (i : Fin n), T.degree i ≤ Δ) → ∃ σ, ∀ ⦃i j : Fin n⦄, T.Adj i j → G.Adj (σ i) (σ j)
+let_fun this := AKSChecks.Trees.manuscript_statement;
+this : ∃ C,
+  0 < C ∧
+    ∀ (Δ : ℕ),
+      2 ≤ Δ →
+        ∀ (n d : ℕ),
+          0 < d →
+            ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+              G.IsRegularOfDegree d →
+                (∀ (f : Fin n → ℝ),
+                    ∑ i, (∑ j, (SimpleGraph.adjMatrix ℝ G i j - ↑d / ↑n) * f j) ^ 2 ≤
+                      (↑d / (C * ↑Δ ^ 4)) ^ 2 * ∑ i, f i ^ 2) →
+                  ∀ (T : SimpleGraph (Fin n)) [inst : DecidableRel T.Adj],
+                    T.IsTree → (∀ (i : Fin n), T.degree i ≤ Δ) → ∃ σ, ∀ ⦃i j : Fin n⦄, T.Adj i j → G.Adj (σ i) (σ j)
+ROUTE PASS: 30 required and 8 excluded declarations
+MAIN PASS: AKSChecks.Trees.alon_krivelevich_sudakov
+AXIOMS PASS: 239 modules (including auxiliary theorems), [propext, Quot.sound, Classical.choice]
+'AKSChecks.Trees.alon_krivelevich_sudakov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AKSChecks.Trees.manuscript_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AKSChecks.Trees.fixed_degree_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

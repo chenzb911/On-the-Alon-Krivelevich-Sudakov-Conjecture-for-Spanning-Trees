@@ -35,4 +35,5 @@ run_cmd do
   logInfo m!"AXIOMS PASS: {modules} modules (including auxiliary theorems), {state.axioms}"
 
 #print axioms AKSChecks.Trees.alon_krivelevich_sudakov
+#print axioms AKSChecks.Trees.manuscript_statement
 #print axioms AKSChecks.Trees.fixed_degree_conjecture

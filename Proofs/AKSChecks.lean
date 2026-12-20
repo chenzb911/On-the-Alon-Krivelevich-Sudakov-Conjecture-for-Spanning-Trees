@@ -26,8 +26,7 @@ variable {n : ℕ} (H : SimpleGraph (Fin n)) [DecidableRel H.Adj] (d : ℕ)
 variable (E : Finset (Fin n × Fin n))
 
 def W (x y : Fin n) : ℂ :=
-  (1 - 1 / (n : ℂ)) * (H.adjMatrix ℂ x y / d) +
-    (if x = y then (1 : ℂ) else 0) / n - 1 / n
+  H.adjMatrix ℂ x y / d - 1 / n
 
 def Z (z : ℂ) : ℂ :=
   (∑ σ : Equiv.Perm (Fin n),
@@ -36,16 +35,15 @@ def Z (z : ℂ) : ℂ :=
 def copies : Finset (Equiv.Perm (Fin n)) :=
   univ.filter (fun σ => ∀ e ∈ E, H.Adj (σ e.1) (σ e.2))
 
-theorem edgeFactor (hn : 0 < n) (hd : 0 < d) {x y : Fin n} (hxy : x ≠ y) :
+theorem edgeFactor (hn : 0 < n) (hd : 0 < d) {x y : Fin n} (_hxy : x ≠ y) :
     1 + (n : ℂ) * W H d x y =
-      if H.Adj x y then ((n : ℂ) - 1) / d else 0 := by
+      if H.Adj x y then (n : ℂ) / d else 0 := by
   have hn' : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
   have hd' : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
   by_cases h : H.Adj x y
-  · simp only [W, SimpleGraph.adjMatrix_apply, if_pos h, if_neg hxy]
-    field_simp
-    ring
-  · simp [W, SimpleGraph.adjMatrix_apply, h, hxy, hn']
+  · simp only [W, SimpleGraph.adjMatrix_apply, if_pos h]
+    field_simp; ring
+  · simp [W, SimpleGraph.adjMatrix_apply, h, hn']
 
 theorem Z_zero : Z H d E 0 = 1 := by
   have hf : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
@@ -54,8 +52,8 @@ theorem Z_zero : Z H d E 0 = 1 := by
 theorem Z_one (hn : 0 < n) (hd : 0 < d)
     (hloop : ∀ e ∈ E, e.1 ≠ e.2) (hsize : E.card = n - 1) :
     Z H d E 1 =
-      (((n : ℂ) - 1) / d) ^ (n - 1) * ((copies H E).card / (n.factorial : ℂ)) := by
-  let c := ((n : ℂ) - 1) / d
+      ((n : ℂ) / d) ^ (n - 1) * ((copies H E).card / (n.factorial : ℂ)) := by
+  let c := (n : ℂ) / d
   have hs (σ : Equiv.Perm (Fin n)) :
       (∏ e ∈ E, (1 + (1 : ℂ) * n * W H d (σ e.1) (σ e.2))) =
       if ∀ e ∈ E, H.Adj (σ e.1) (σ e.2) then c ^ (n - 1) else 0 := by

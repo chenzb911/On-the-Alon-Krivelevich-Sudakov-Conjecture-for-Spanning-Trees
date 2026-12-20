@@ -12,6 +12,13 @@ srcDir = "Proofs"
 leanOptions = { warningAsError = true }
 # Preserve the module names of the audited sources.
 roots = [
+  "SingletonIntegral", "ForestIntegral", "IntegralPositive", "DeletionBounds",
+  "LayerDeletion", "LayerPolynomial", "IntegralTransfer", "IntegralReduction",
+  "TiltLaw", "TiltWeights", "TiltEdges", "TiltDifference",
+  "TiltPairs", "TiltVariance", "TiltInduction", "TiltMass",
+  "TiltCycles", "TiltRoot", "TiltTree", "TiltComponent",
+  "TiltCount", "TiltTail", "TiltCut", "TiltSupport",
+  "TiltBreach", "TiltAllCuts", "TiltSelect", "TiltSample",
   "AKSChecks", "Actions", "ActualCumulant", "Adaptive", "AllCuts",
   "ArcCuts", "ArcGraph", "ArcHall", "ArcMatrices", "ArcSelection",
   "ArcSpectrum", "ArmLaw", "BallNorm", "BlockIntegral", "BlockSets",

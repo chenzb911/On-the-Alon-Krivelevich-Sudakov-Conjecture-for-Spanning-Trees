@@ -87,10 +87,8 @@ theorem first_product_bound (h : 3*δ ≤ 1) (hv : 2 ≤ Fintype.card V)
     |(experiment L.q o (A) L.F).legalSum| ≤
       (4*Real.exp (111+Real.log (2*(72*C))))^(edges L.q).card * P *
         ∏ e ∈ edges L.q, (g) e := by
-  obtain ⟨board⟩ := screens L o host
-  exact graph_first_product L.q o (widen host h) L.F L.levels L.tier L.H L.size (Finset V)
-    (fun B => (board B).X) (order_gt_one o host) hv L.heights L.child L.size1
-    (fees_volume L hm) hp hP (fun W _ => segment_accounting L W o (A) (3*δ) board (order_gt_one o host) host.deg (widen host h).pos h hs hm)
+  exact sum_exposures L.q o (A) L.F (g) host.npos host.deg
+    (fun U _ => paired_exposure L U o host h hv hs hm hp hP)
 
 end AKSChecks.Ports
 end

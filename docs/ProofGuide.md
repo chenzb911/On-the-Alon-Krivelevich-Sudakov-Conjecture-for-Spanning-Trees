@@ -1,92 +1,122 @@
-# Guide to the formal proof
+# Guide to the Lean proof
 
-## Theorem 1 and the conjecture (§1)
+The numbering below follows the three sections of the paper. Some comments
+in the Lean sources retain the section numbers of earlier drafts.
 
-Start with [SpanningTrees.lean](../Proofs/SpanningTrees.lean).
-The declaration `AKSChecks.Trees.alon_krivelevich_sudakov` has type
-`AKSChecks.Trees.MainStatement`. The corollary `fixed_degree_conjecture`
-takes $C_\Delta=C\Delta^4$ and allows any nonnegative upper bound for the
-restricted operator norm.
+## Section 1. Introduction
 
-[Trees.lean](../Proofs/Trees.lean) gives the precise quantifiers. One
-constant $C>0$ works for every integer $\Delta\ge2$, every order $n$ and
-every positive regular degree $d$. Both graphs have vertex set `Fin n`.
-An embedding is a permutation that sends each tree edge to an edge of the
-host. Extra edges in the host are allowed.
+[SpanningTrees.lean](../Proofs/SpanningTrees.lean) contains two statements of
+Theorem 1. The names below are in the namespace `AKSChecks.Trees`.
 
-The predicate `spectral G L` requires
-$\|A_G f\|_2^2\le L^2\|f\|_2^2$ for every real vector $f$ with zero sum.
-For a regular graph the constant vector is a $d$-eigenvector. By the
-spectral theorem, the norm on its orthogonal complement is the largest
-absolute eigenvalue after removing one copy of $d$. This identifies the
-Lean hypothesis with the paper's eigenvalue condition. The formal proof
-starts from the norm formulation.
+* `manuscript_statement` uses the centered matrix $A_G-d_G\Pi$ on the full
+  real vector space. Lean writes its entries as `G.adjMatrix ℝ i j - (d:ℝ)/n`.
+* `alon_krivelevich_sudakov` uses the restriction of $A_G$ to zero-sum
+  vectors. [Trees.lean](../Proofs/Trees.lean) defines `MainStatement`.
+* `centered_iff` proves equivalence of the two bounds by subtracting the
+  mean of a vector. Nonemptiness of the tree supplies $n>0$.
 
-[MainReduction.lean](../Proofs/MainReduction.lean) reduces the theorem
-to a regular spanning subgraph construction and a witness expansion.
-The reduction takes $D=\lceil A\Delta^4\rceil$ for a sufficiently large absolute constant $A$.
-The two inputs are supplied by `Arcs.precise_host` and
-`Reduction.witness_expansion` in the namespace `AKSChecks`.
+In both formulations, a single $C>0$ works for all $\Delta\ge2$, all orders
+$n$ and all positive regular degrees $d_G$. The conclusion gives a permutation
+of `Fin n` that sends every edge of the tree to an edge of the host.
 
-## Preliminaries (§2)
+The paper identifies $\lambda(G)$ with these two operator norms in
+Section 2.1. The Lean statements start from the operator norm inequalities.
+[Checks/Statement.lean](../Checks/Statement.lean) checks both fully expanded
+types and traverses the proof of `manuscript_statement`. It checks for
+30 required declarations and excludes 8 from earlier arguments, including
+the zero-free region, the halving construction and the two-colour correction.
 
-| Paper | Where to look |
+## Section 2. Preliminaries
+
+| Step | Declaration or module |
 | --- | --- |
-| §2.1, regular spanning subgraph | [PreciseHost.lean](../Proofs/PreciseHost.lean) states the degree error, normalized spectral bound, girth and rooted cycle estimates in `PreciseHostLemma`. The construction appears in §3.4. |
-| §2.2, embedding polynomial | [Trees.lean](../Proofs/Trees.lean) relates $Z(1)$ to the embedding count. [Sampling.lean](../Proofs/Sampling.lean) proves the coefficient identity `F1` by restricting a uniform permutation to the vertices of a forest. |
-| §2.3, cumulants and layered trees | [ActualCumulant.lean](../Proofs/ActualCumulant.lean) identifies the signed layer sum by the cumulant recurrence. [LayerQuotient.lean](../Proofs/LayerQuotient.lean) converts the layers into legal labelings. [ManyWitnesses.lean](../Proofs/ManyWitnesses.lean) proves `multiple_blocks` and combines it with the connected case. |
-| §2.4, complementary estimates | In [Products.lean](../Proofs/Products.lean), `both_products` bounds the same sum twice. Taking the geometric mean in `layered_bound` gives a square-root gain per edge. |
+| 2.1. Regular spanning subgraph (Lemma 2) | [PreciseHost](../Proofs/PreciseHost.lean) states `PreciseHostLemma` and derives it from the sampling lemma proved in Section 3.4. |
+| 2.2. Embedding integral (Lemma 2.1, equation (1)) | [ForestIntegral](../Proofs/ForestIntegral.lean), `integral_identity` and `integral_count`. Each injection on the $v$ incident vertices of a forest extends to $(n-v)!$ bijections. |
+| Factorial integral and tail | [SingletonIntegral](../Proofs/SingletonIntegral.lean) and [IntegralPositive](../Proofs/IntegralPositive.lean). The split is at $t=n/8$. |
+| Inclusion and exclusion | [LayerIdentity](../Proofs/LayerIdentity.lean), `alternating` and `cancellation`, apply to a fixed set of injections. [ActualCumulant](../Proofs/ActualCumulant.lean) identifies the resulting signed coefficient. |
+| Deletion at a vertex (Lemma 3) | [LayerDeletion](../Proofs/LayerDeletion.lean) factors out the common positive weight. [LayerPolynomial](../Proofs/LayerPolynomial.lean) clears the inverse and extends the identity to $s=0$ by continuity. |
+| Bounds with $a=1/16$ | [DeletionBounds](../Proofs/DeletionBounds.lean), `small_bound` and `ratio_bound`. [IntegralTransfer](../Proofs/IntegralTransfer.lean) proves the coefficient budget and obtains an embedding from positivity. |
+| 2.3. Tree of identifications (Lemma 2.2) | [LayerQuotient](../Proofs/LayerQuotient.lean) and [ManyWitnesses](../Proofs/ManyWitnesses.lean) convert the signed layer expansion to legal labelings. |
+| 2.4. Two complementary estimates (Lemma 4) | [Products](../Proofs/Products.lean) proves `both_products` and combines the estimates by taking their geometric mean in `layered_bound`. |
 
-## Proof of the main theorem (§3)
+The walk is the ordinary walk with transition matrix $A_H/d$. The
+normalization in `integral_count` is $|\mathrm{Emb}(T,H)|/(nd^{n-1})$.
 
-### §3.1. Paired exposure
+## Section 3. The proof of the main theorem
 
-[PairedTheorem.lean](../Proofs/PairedTheorem.lean) proves `paired_exposure`
-for a fixed root label and choice of edge types, then sums over the types
-in `first_product_bound`. For a walk of length $t$, a ball of radius at
-least $t$ in the universal cover suffices. [CoverBall.lean](../Proofs/CoverBall.lean)
-constructs this ball from reduced words. [Radial.lean](../Proofs/Radial.lean)
-proves the return estimate `distinct_return`.
+### 3.1. A Steiner multicut expansion on the universal cover
 
-### §3.2. Adaptive coefficients
+[Cancellation](../Proofs/Cancellation.lean) gives the signed cancellation
+for the multicut expansion in Lemma 5. [CoverBall](../Proofs/CoverBall.lean)
+uses reduced words in a finite ball large enough for the walk.
+[Radial](../Proofs/Radial.lean) proves `distinct_return` and `fork_bound`
+(Lemmas 3.1 and 3.2). For the return estimate Lean uses a radial majorant
+in place of the paper's stack count.
 
-[Coefficient.lean](../Proofs/Coefficient.lean) extracts $p(0)+p'(0)$
-by averaging over equally spaced points on a circle. This gives the
-factor $1/R+R/4$ obtained in the paper by Schwarz–Pick.
-[Legality.lean](../Proofs/Legality.lean) identifies legal labelings
-with squarefree terms. [Evaluation.lean](../Proofs/Evaluation.lean)
-bounds the recursive messages, and [Layered.lean](../Proofs/Layered.lean)
-applies the estimate to a regular graph.
+For Lemma 6, [PairedTheorem](../Proofs/PairedTheorem.lean) proves `paired_exposure`
+for fixed step types. [PairEstimate](../Proofs/PairEstimate.lean) sums
+over types. In [Paired](../Proofs/Paired.lean), `historySum` adds the
+masses of the different partner choices separately. The cylinder mass and
+the remaining edge costs are kept on the right of the inequality in
+`normalized_histories`. This avoids dividing by the mass of a null
+cylinder. The theorem `restore_histories` applies the total charge bound
+to successful histories. [Exposure](../Proofs/Exposure.lean) supplies this bound.
 
-### §3.3. Nonvanishing
+### 3.2. An adaptive coefficient estimate
 
-[Polar.lean](../Proofs/Polar.lean) proves `coefficient_lift` by a polar
-derivative argument. [Polymer.lean](../Proofs/Polymer.lean) proves the
-subset criterion by deletion. In [Transfer.lean](../Proofs/Transfer.lean),
-`zero_free` gives $Z(z)\ne0$ for $|z|\le2$. Evaluating at $z=1$ yields
-the desired embedding.
+[Coefficient](../Proofs/Coefficient.lean) obtains the factor $1/R+R/4$
+by finite averaging on a circle. The paper uses Schwarz–Pick for this
+step in Lemma 3.3. [Evaluation](../Proofs/Evaluation.lean) bounds the
+recursive messages in Lemma 7.
 
-### §3.4. Constructing the regular subgraph
+### 3.3. The deletion criterion and the proof of Theorem 1
 
-[VerifiedHalving.lean](../Proofs/VerifiedHalving.lean) and
-[PreRegular.lean](../Proofs/PreRegular.lean) implement successive random
-halving. The resulting bound is $q\le2D^{12}$. The paper obtains
-$q\le2D^4$ from a sparsification theorem. Both
-[Conditioning.lean](../Proofs/Conditioning.lean) and
-[AllCuts.lean](../Proofs/AllCuts.lean) accommodate the larger range.
-[GridBounds.lean](../Proofs/GridBounds.lean) uses integer rounding
-in place of a sphere net. [ConditionedGrid.lean](../Proofs/ConditionedGrid.lean)
-combines the norm and cycle estimates. [DegreeCorrection.lean](../Proofs/DegreeCorrection.lean)
-uses both colours to correct the degrees. [RegularFactor.lean](../Proofs/RegularFactor.lean)
-then selects a regular factor.
+[Ordered](../Proofs/Ordered.lean) proves the rooted subtree estimate of
+Lemma 3.4. [IntegralTransfer](../Proofs/IntegralTransfer.lean) bounds
+the sum of the deletion coefficients in `Components.layer_budget` and
+deduces an embedding in `embedding_by_integral`.
+[IntegralReduction](../Proofs/IntegralReduction.lean) chooses
+$D=\lceil A\Delta^4\rceil$ and combines Lemma 2 with the witness expansion
+in `from_host_by_integral`.
 
-## Scope and numbering
+### 3.4. Proof of the regular spanning subgraph lemma
 
-Lean checks a complete proof of Theorem 1. Some intermediate statements
-and cited results in the paper are bypassed by the arguments described
-above. Section numbers in this guide follow the current manuscript.
-Older comments in the source use the following numbering.
+In [TiltLaw](../Proofs/TiltLaw.lean) and [TiltWeights](../Proofs/TiltWeights.lean)
+the two retained directions have symbols 1 and 2 with probability $p=D/q$
+each. The other three symbols all map to deletion under `trim`. Their
+total mass is $1-2p$. Only the selected orientation enters the regular factor.
 
-| Source comments | §0 | §1 | §2 | §3 | §4 | §5 | Appendix A |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Current paper | §2.2 | §2.3 | §3.2.1 | §3.1 | §3.2 | §3.3 | §§2.1, 3.4 |
+* **Lemma 8.** [TiltEdges](../Proofs/TiltEdges.lean) charges both endpoints
+  of a prescribed edge. [TiltDifference](../Proofs/TiltDifference.lean),
+  [TiltPairs](../Proofs/TiltPairs.lean) and
+  [TiltVariance](../Proofs/TiltVariance.lean) prove the second-moment bound
+  $3DZ$ before normalization. [TiltInduction](../Proofs/TiltInduction.lean)
+  restores the omitted cycles. [TiltMass](../Proofs/TiltMass.lean)
+  proves $Z\ge e^{-2n}$ and the normalized inclusion bound $(8p)^s$.
+  The application uses its undivided form.
+* **Lemma 9, long cycles.** [TiltCycles](../Proofs/TiltCycles.lean) and
+  [TiltRoot](../Proofs/TiltRoot.lean) control ordered tuples by charging the
+  union of their edges and apply Markov's inequality over all roots and lengths.
+* **Cuts.** [TiltTree](../Proofs/TiltTree.lean) extracts a spanning tree
+  of a support connected in the sampled graph. For a fixed root, the events
+  that different trees are its exact component in an auxiliary sample are
+  disjoint. [TiltComponent](../Proofs/TiltComponent.lean) and
+  [TiltCount](../Proofs/TiltCount.lean) use this observation to cancel the
+  dependence on $q$. [TiltTail](../Proofs/TiltTail.lean) charges only the
+  edges outside the specified tree in the exponential moment.
+  [TiltAllCuts](../Proofs/TiltAllCuts.lean) sums over the support sizes.
+* **Norm and simultaneous selection.** [GridBounds](../Proofs/GridBounds.lean)
+  uses an integer grid for the operator norm. [GridTail](../Proofs/GridTail.lean)
+  gives an unconditional light-pair bound of $e^{-2n}/8$.
+  [TiltSelect](../Proofs/TiltSelect.lean) chooses a single outcome for the
+  light-pair, cut and long-cycle estimates. [TiltSample](../Proofs/TiltSample.lean)
+  proves `SamplingLemma` on the original regular graph.
+* **Lemma 2.** [ArcHall](../Proofs/ArcHall.lean) proves the finite
+  unit-capacity selection criterion using Hall's theorem.
+  [RegularFactor](../Proofs/RegularFactor.lean) and
+  [PreciseHost](../Proofs/PreciseHost.lean) delete arcs from that one matrix,
+  control the resulting spectrum, and pass the cycle estimates to the subgraph.
+
+The checked object is the mathematical theorem and its Lean proof. The
+LaTeX source, expository choices, citations and historical claims lie
+outside the kernel check.

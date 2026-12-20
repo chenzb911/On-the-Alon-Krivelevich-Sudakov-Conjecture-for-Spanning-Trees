@@ -78,14 +78,13 @@ theorem decode (z : Lift n d) (c : Option (Fin d)) :
     rw [hop_proj,code,dif_pos (show ((chart reg z.1 z.2).port c).val ∈ G.neighborFinset (proj reg z) from ((chart reg z.1 z.2).port c).property)]
     simp
 
-def coin (n : ℕ) : Option (Fin d) → ℝ
-  | none => 1/(n:ℝ)
-  | some _ => (1-1/(n:ℝ))/d
+def coin (_n : ℕ) : Option (Fin d) → ℝ
+  | none => 0
+  | some _ => (1:ℝ)/d
 
 def weight (b : Seed n d) := (1/(n:ℝ)) * coin n b.2
 
-theorem positive (hn : 0 < n) (b : Seed n d) : 0 ≤ weight b := by
-  have he := sub_nonneg.mpr (constant_bounds hn).2
+theorem positive (_hn : 0 < n) (b : Seed n d) : 0 ≤ weight b := by
   rcases b with ⟨x,(_|c)⟩ <;> simp only [weight,coin] <;> positivity
 
 theorem coin_sum (n : ℕ) (hd : 0 < d) : ∑ c : Option (Fin d), coin n c = 1 := by
@@ -109,10 +108,10 @@ theorem port_mass (z : Lift n d) (x : Fin n) :
     ∑ c, (if proj reg (jump z c) = x then coin n c else 0) = prob G d (proj reg z) x := by
   rw [Fintype.sum_option]
   simp only [coin,hop_proj]
-  change (if proj reg z = x then 1/(n:ℝ) else 0) +
-    (∑ c : Fin d, if ((chart reg z.1 z.2).port c).val = x then (1-1/(n:ℝ))/d else 0) = _
+  change (if proj reg z = x then (0:ℝ) else 0) +
+    (∑ c : Fin d, if ((chart reg z.1 z.2).port c).val = x then (1:ℝ)/d else 0) = _
   have eq := Equiv.sum_comp (chart reg z.1 z.2).port (fun y =>
-    if y.val = x then (1-1/(n:ℝ))/d else 0)
+    if y.val = x then (1:ℝ)/d else 0)
   rw [eq,prob,SimpleGraph.adjMatrix_apply]
   unfold proj
   by_cases ha : G.Adj (chart reg z.1 z.2).atV x
@@ -122,7 +121,7 @@ theorem port_mass (z : Lift n d) (x : Fin n) :
     · intro u _ hu
       exact if_neg (fun he => hu (Subtype.ext he))
   · rw [sum_eq_zero]
-    · split <;> simp_all
+    · simp [ha]
     · intro u _
       apply if_neg
       intro he

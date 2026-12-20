@@ -102,8 +102,7 @@ theorem lifted_bound [DecidableEq X] (A : X → X → ℝ) {d β δ : ℝ} (hd :
 
 variable {n d : ℕ} (H : SimpleGraph (Fin n)) [DecidableRel H.Adj]
 
-def prob (d : ℕ) (x y : Fin n) := (1-1/(n:ℝ))*(H.adjMatrix ℝ x y / d) +
-  (if x = y then (1:ℝ) else 0)/n
+def prob (d : ℕ) (x y : Fin n) := H.adjMatrix ℝ x y / d
 def centered (d : ℕ) (x y : Fin n) := prob H d x y - 1/(n:ℝ)
 
 theorem row_adj (reg : H.IsRegularOfDegree d) (x : Fin n) : ∑ y, H.adjMatrix ℝ x y = d := by
@@ -116,15 +115,12 @@ theorem constant_bounds (hn : 0 < n) : 0 ≤ 1/(n:ℝ) ∧ 1/(n:ℝ) ≤ 1 := by
 
 theorem prob_rows (hd : 0 < d) (reg : H.IsRegularOfDegree d) (x : Fin n) :
     ∑ y, prob H d x y = 1 := by
-  simp only [prob,sum_add_distrib,← mul_sum,div_eq_mul_inv,← sum_mul,row_adj H reg x,sum_ite_eq,mem_univ,if_true]
-  rw [mul_inv_cancel₀ (by positivity : (d:ℝ) ≠ 0)]
-  ring
+  simp only [prob, div_eq_mul_inv, ← sum_mul,row_adj H reg x]
+  exact mul_inv_cancel₀ (by positivity)
 
-theorem prob_nonneg (hn : 0 < n) (d : ℕ) (x y : Fin n) : 0 ≤ prob H d x y := by
-  have h := sub_nonneg.mpr (constant_bounds hn).2
-  unfold prob
-  rw [SimpleGraph.adjMatrix_apply]
-  split <;> split <;> positivity
+theorem prob_nonneg (_hn : 0 < n) (d : ℕ) (x y : Fin n) : 0 ≤ prob H d x y := by
+  rw [prob, SimpleGraph.adjMatrix_apply]
+  split <;> positivity
 
 theorem real_W (d : ℕ) (x y : Fin n) : W H d x y = (centered H d x y : ℂ) := by
   simp [W,centered,prob,SimpleGraph.adjMatrix_apply,apply_ite Complex.ofReal]
@@ -158,25 +154,17 @@ theorem dev_bound (hn : 0 < n) (f : Fin n → ℝ) : sqMass (deviation f) ≤ sq
   simp_rw [he,sum_add_distrib,← mul_sum,dev_sum hn,mul_zero,add_zero]
   exact le_add_of_nonneg_right (sum_nonneg (fun _ _ => sq_nonneg _))
 
-theorem centered_action (hn : 0 < n) (hd : 0 < d) (reg : H.IsRegularOfDegree d)
+theorem centered_action (hd : 0 < d) (reg : H.IsRegularOfDegree d)
     (f : Fin n → ℝ) : op (centered H d) f =
-      fun x => (1 - 1/(n:ℝ)) * (1/(d:ℝ) * op (H.adjMatrix ℝ) (deviation f) x) +
-        (1/(n:ℝ))*deviation f x := by
+      fun x => (1/(d:ℝ)) * op (H.adjMatrix ℝ) (deviation f) x := by
   funext x
-  have he (i : Fin n) : centered H d x i * f i =
-      ((1-1/(n:ℝ)) * (1/(d:ℝ))) * (H.adjMatrix ℝ x i * f i) +
-        (if x = i then 1/(n:ℝ)*f i else 0) - (1/(n:ℝ))*f i := by
-    unfold centered prob
-    split <;> ring
-  have ea : op (H.adjMatrix ℝ) (deviation f) x =
-      op (H.adjMatrix ℝ) f x - (d:ℝ) * ((∑ z, f z) / n) := by
-    simp only [op,deviation,mul_sub,sum_sub_distrib,← sum_mul,row_adj H reg x]
-  rw [ea]
-  change ∑ i, centered H d x i * f i = _
-  simp only [he,sum_sub_distrib,sum_add_distrib,sum_ite_eq,mem_univ,if_true,← mul_sum]
-  unfold op deviation
+  have hr : op (H.adjMatrix ℝ) (deviation f) x =
+      op (H.adjMatrix ℝ) f x - d * ((∑ i, f i)/n) := by
+    simp only [op,deviation,mul_sub,sum_sub_distrib,← sum_mul,row_adj H reg]
+  rw [hr,op,op]
+  simp only [centered,prob,sub_mul,sum_sub_distrib,div_mul_eq_mul_div,← sum_mul,← mul_sum]
+  simp only [div_eq_mul_inv,← sum_mul,← mul_sum]
   field_simp
-  ring
 
 theorem centered_bound (hn : 0 < n) (hd : 0 < d) (reg : H.IsRegularOfDegree d)
     {lam δ : ℝ} (spec : spectral H lam)
@@ -189,9 +177,11 @@ theorem centered_bound (hn : 0 < n) (hd : 0 < d) (reg : H.IsRegularOfDegree d)
     rw [scale_mass]
     apply (mul_le_mul_of_nonneg_left h (sq_nonneg (1/(d:ℝ)))).trans
     exact le_of_eq (by ring)
-  rw [centered_action H hn hd reg]
-  exact (lazy_bound _ _ hp (constant_bounds hn).1 (constant_bounds hn).2 hδ).trans
-    (mul_le_mul_of_nonneg_left (dev_bound hn f) (sq_nonneg _))
+  rw [centered_action H hd reg]
+  have hle : (lam / d)^2 ≤ δ^2 := by nlinarith [sq_nonneg (lam / d),sq_nonneg (1/(n:ℝ))]
+  exact hp.trans ((mul_le_mul_of_nonneg_right hle
+    (show 0 ≤ sqMass (deviation f) from sum_nonneg fun _ _ => sq_nonneg _)).trans
+    (mul_le_mul_of_nonneg_left (dev_bound hn f) (sq_nonneg _)))
 
 theorem message_bound (hn : 0 < n) (hd : 0 < d) (reg : H.IsRegularOfDegree d)
     {lam δ : ℝ} (spec : spectral H lam)

@@ -49,7 +49,7 @@ theorem preserves_iff (σ : Equiv.Perm (Fin n)) :
 
 theorem tree_count (ht : T.IsTree) {d : ℕ} (hd : 0 < d) :
     Z H d (edges T) 1 =
-      (((n : ℂ) - 1) / d) ^ (n - 1) * ((copies H (edges T)).card / (n.factorial : ℂ)) := by
+      ((n : ℂ) / d) ^ (n - 1) * ((copies H (edges T)).card / (n.factorial : ℂ)) := by
   have hn : 0 < n := by
     obtain ⟨x⟩ := ht.isConnected.nonempty
     exact Nat.zero_lt_of_lt x.isLt
@@ -71,8 +71,7 @@ theorem tree_iff (ht : T.IsTree) {d : ℕ} (hd : 0 < d) (reg : H.IsRegularOfDegr
   obtain ⟨x⟩ := ht.isConnected.nonempty
   have hlt := H.degree_lt_card_verts x
   rw [reg.degree_eq, Fintype.card_fin] at hlt
-  have hn1 : (n:ℂ) - 1 ≠ 0 :=
-    sub_ne_zero.mpr (by exact_mod_cast (show n ≠ 1 by omega))
+  have hn1 : (n:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   rw [tree_count T H ht hd]
   exact mul_ne_zero (pow_ne_zero _ (div_ne_zero hn1 (Nat.cast_ne_zero.mpr hd.ne')))
     (div_ne_zero (Nat.cast_ne_zero.mpr hc.ne') (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)))

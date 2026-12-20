@@ -119,9 +119,9 @@ theorem refresh (hp : ∀ i, ∑ b, p i b = 1) (h : Hist I B) (a : A) :
     filter_inter] using hind
 
 theorem valid (hl : P.Legal) (hc : ∀ i, 0 < P.cost i)
-    (hp : ∀ i, ∑ b, p i b = 1) (hpos : ∀ i b, 0 < p i b) :
+    (hp : ∀ i, ∑ b, p i b = 1) (hpos : ∀ i b, 0 ≤ p i b) :
     (P.process p).Valid := by
-  have hwt (w : I → B) : 0 < wt p w := prod_pos fun i _ => hpos i _
+  have hwt (w : I → B) : 0 ≤ wt p w := prod_nonneg fun i _ => hpos i _
   have hcost (R : Finset I) : 0 < ∏ i ∈ R, P.cost i := prod_pos fun i _ => hc i
   have step (h : Hist I B) (a : A) (ha : a ∈ P.moves h) :
       (P.scope a).Nonempty ∧ P.scope a ⊆ h.1 := by
@@ -129,11 +129,8 @@ theorem valid (hl : P.Legal) (hc : ∀ i, 0 < P.cost i)
     obtain ⟨hg,hr⟩ := mem_filter.mp hw
     have hs := hl _ hr w (mem_filter.mp hg).2
     exact ⟨hs.1,hs.2.1⟩
-  refine ⟨fun w => (hwt w).le,?_,fun _ => filter_subset _ _,fun _ => hcost _,?_,
-    fun _ _ _ => hcost _,fun _ _ _ => sum_nonneg fun w _ => (hwt w).le,?_,?_,?_,?_⟩
-  · intro h
-    have hx : h.2 ∈ P.cyl h := P.mem_cyl.mpr fun _ _ => rfl
-    exact sum_pos (fun w _ => hwt w) ⟨_,hx⟩
+  refine ⟨hwt,fun _ => filter_subset _ _,fun _ => hcost _,?_,
+    fun _ _ _ => hcost _,fun _ _ _ => sum_nonneg fun w _ => hwt w,?_,?_,?_,?_⟩
   · intro h hr
     change h.1.card = 0 at hr
     change (∏ i ∈ h.1, P.cost i) = 1
@@ -154,7 +151,7 @@ theorem valid (hl : P.Legal) (hc : ∀ i, 0 < P.cost i)
     change (∑ t ∈ P.next h a, ∑ w ∈ P.cyl t, wt p w) ≤
       (∑ w ∈ univ.filter (P.fresh h a), wt p w) * ∑ w ∈ P.cyl h, wt p w
     rw [← sum_biUnion (P.disjoint_next h a),← P.refresh p hp]
-    exact sum_le_sum_of_subset_of_nonneg (P.next_sub hl h a) (fun w _ _ => (hwt w).le)
+    exact sum_le_sum_of_subset_of_nonneg (P.next_sub hl h a) (fun w _ _ => hwt w)
 
 theorem initial (hp : ∀ i, ∑ b, p i b = 1) :
     (P.process p).prob ((P.process p).cyl P.init) = 1 := by

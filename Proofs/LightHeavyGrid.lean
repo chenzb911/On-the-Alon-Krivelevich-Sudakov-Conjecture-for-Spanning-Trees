@@ -12,17 +12,17 @@ open Rings Grid Paired
 variable {n : ℕ} {q D C : ℝ} {F : SimpleGraph (Fin n)} [DecidableRel F.Adj]
 
 theorem heavy_sample (a : Prepared F q D) (hc : 1 ≤ C) {w : Ω n}
-    (hw : good F D w) (hcut : BothCuts F D C w) (red : Bool)
+    (red : Bool) (hw : ∀ v out, deg F w v red out ≤ 2*D) (hcut : BothCuts F D C w)
     (f g : Fin n → ℤ) (hf : f ∈ ball n) (hg : g ∈ ball n) :
     (∑ i, ∑ j, mat (arcs F red w) i j * |(f i:ℝ)*(g j:ℝ) - light D f g i j|) ≤
       3000*C*Real.sqrt D*n := by
   have hd := a.dpos
   have hr (i : Fin n) : ∑ j, mat (arcs F red w) i j ≤ 2*D := by
     rw [entry_row,← deg_row]
-    linarith [(good_degrees F hw i red true).2]
+    exact hw i true
   have hs (j : Fin n) : ∑ i, mat (arcs F red w) i j ≤ 2*D := by
     rw [entry_col,← deg_col]
-    linarith [(good_degrees F hw j red false).2]
+    exact hw j false
   exact heavy_sum a.npos hd hc (by intro i j; unfold mat; split <;> norm_num) hr hs
     (hcut red).1 (hcut red).2 f g ((mem_ball _).mp hf) ((mem_ball _).mp hg)
 
@@ -40,18 +40,20 @@ theorem abs_weighted {M : Fin n → Fin n → ℝ} (hm : ∀ i j, 0 ≤ M i j)
 def normConstant (C : ℝ) := 13008 + 3000*C
 
 theorem grid_close (a : Prepared F q D) (hd : 1 ≤ D) (hc : 1 ≤ C) {w : Ω n}
-    (hw : good F D w) (hcut : BothCuts F D C w) (hl : LightTests F (D/q) D w)
-    (red : Bool) (f : Fin n → ℤ) (hf : f ∈ ball n) (g : Fin n → ℤ) (hg : g ∈ ball n) :
+    (red : Bool) (hw : ∀ v out, deg F w v red out ≤ 2*D) (hcut : BothCuts F D C w)
+    (hl : ∀ f ∈ ball n, ∀ g ∈ ball n,
+      |fluctuation F (D/q) red (light D f g) w| ≤ 10000*Real.sqrt D*n)
+    (f : Fin n → ℤ) (hf : f ∈ ball n) (g : Fin n → ℤ) (hg : g ∈ ball n) :
     |∑ i, (f i:ℝ) * op (centeredMat (arcs F red w) D) (fun j => (g j:ℝ)) i| ≤
       normConstant C * Real.sqrt D*n := by
   let M := mat (arcs F red w)
   let P := Light.mean F q D
   let T := fun i j => (f i:ℝ)*(g j:ℝ)
   let R := fun i j => T i j - light D f g i j
-  have h₁ := hl red f hf g hg
+  have h₁ := hl f hf g hg
   have h₂ : |∑ i, ∑ j, M i j*R i j| ≤ 3000*C*Real.sqrt D*n :=
     (abs_weighted (M := M) (by intro i j; unfold M mat; split <;> norm_num) R).trans
-      (heavy_sample a hc hw hcut red f g hf hg)
+      (heavy_sample a hc red hw hcut f g hf hg)
   have h₃ : |∑ i, ∑ j, P i j*R i j| ≤ 3000*1*Real.sqrt D*n :=
     (abs_weighted (Light.mean_nonneg a) R).trans (Light.heavy_mean a f g hf hg)
   have h₄ : |∑ i, ∑ j, (P i j - D/n)*T i j| ≤ 4*(n:ℝ) + 4*n :=
@@ -78,7 +80,8 @@ theorem grid_close (a : Prepared F q D) (hd : 1 ≤ D) (hc : 1 ≤ C) {w : Ω n}
 theorem grid_estimates (a : Prepared F q D) (hd : 1 ≤ D) (hc : 1 ≤ C) {w : Ω n}
     (hw : good F D w) (hcut : BothCuts F D C w) (hl : LightTests F (D/q) D w) :
     NormEstimates F D (normConstant C) w :=
-  fun red => norm_bound _ (grid_close a hd hc hw hcut hl red)
+  fun red => norm_bound _ (grid_close a hd hc red
+    (fun v out => by linarith [(good_degrees F hw v red out).2]) hcut (hl red))
 
 end AKSChecks.Arcs.Draw
 end

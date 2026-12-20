@@ -65,6 +65,24 @@ theorem event_mass (hn : 0 < n) (hd : 0 < d) (hu : U ⊆ edges q) :
   rw [Model.event,nonzeroEvent,sum_filter,sum_filter]
   exact h
 
+theorem sum_exposures (hn : 0 < n) (hd : 0 < d)
+    (bound : ∀ U ⊆ edges q, ∑ w ∈ nonzeroEvent q U o a F, chance w ≤
+      (Real.exp (111+rate))^(edges q).card * (D * ∏ e ∈ edges q, γ e)) :
+    |(experiment q o a F).legalSum| ≤
+      (4 * Real.exp (111+rate))^(edges q).card * D * ∏ e ∈ edges q, γ e := by
+  apply Model.first_estimate _ (fun u _ => uncut q o a F u) (switch_exists q o a F hn hd)
+  · intro u hu f _
+    rw [weight_eq q o a F u (mem_powerset.mp hu)]
+    apply prod_nonneg
+    intro i hi
+    have hm := single_mass q o a hn hd u f i
+    rw [if_neg (mem_erase.mp hi).1] at hm
+    rw [← hm]
+    exact sum_nonneg fun b' _ => by split; exact positive hn _; exact le_rfl
+  · intro u hu
+    rw [event_mass q u o a F hn hd (mem_powerset.mp hu)]
+    exact bound _ (mem_powerset.mp hu)
+
 theorem first_product (hn : 1 < n) (hd : 0 < d) (hv : 2 ≤ Fintype.card V)
     (hg : ∀ i ∈ edges q, 0 < γ i ∧ γ i ≤ 1) (hs : ∀ i ∈ edges q, 1 ≤ size i)
     (hb : ∑ i ∈ edges q, b i ≤ 2*(edges q).card)
@@ -73,19 +91,9 @@ theorem first_product (hn : 1 < n) (hd : 0 < d) (hv : 2 ≤ Fintype.card V)
     (h : ∀ U ⊆ edges q, Estimates q U o a F γ b size B X rate) :
     |(experiment q o a F).legalSum| ≤
       (4 * Real.exp (111+rate))^(edges q).card * D * ∏ e ∈ edges q, γ e := by
-  have hn0 : 0 < n := by omega
-  apply Model.first_estimate _ (fun u _ => uncut q o a F u) (switch_exists q o a F hn0 hd)
-  · intro u hu f _
-    rw [weight_eq q o a F u (mem_powerset.mp hu)]
-    apply prod_nonneg
-    intro i hi
-    have hm := single_mass q o a hn0 hd u f i
-    rw [if_neg (mem_erase.mp hi).1] at hm
-    rw [← hm]
-    exact sum_nonneg fun b' _ => by split; exact positive hn0 _; exact le_rfl
-  · intro u hu
-    rw [event_mass q u o a F hn0 hd (mem_powerset.mp hu)]
-    exact paired_estimate q u o a F γ b size B X hn hd hv hg hs hb hp hD hf (h _ (mem_powerset.mp hu))
+  exact sum_exposures q o a F γ (by omega) hd
+    (fun u hu => paired_estimate q u o a F γ b size B X hn hd hv hg hs hb hp hD hf (h _ hu))
+
 
 end AKSChecks.Ports
 end

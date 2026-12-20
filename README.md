@@ -1,6 +1,9 @@
 # On the Alon–Krivelevich–Sudakov Conjecture for Spanning Trees
 
-A Lean 4 formalization of Theorem 1 of the paper by Zhengbo Chen and Xiao-Dong Zhang.
+This repository contains a Lean 4 formalization of Theorem 1 in the paper
+by Zhengbo Chen and Xiao-Dong Zhang. The proof uses a factorial integral,
+paired exposure on the universal cover, an adaptive coefficient estimate
+and weighted sampling of a regular spanning subgraph.
 
 **Theorem.** There is an absolute constant $C>0$ such that, for every integer
 $\Delta\ge 2$, a simple $d$-regular graph $G$ on $n$ vertices with $d>0$ and
@@ -10,16 +13,20 @@ $$
 $$
 
 contains every tree on $n$ vertices of maximum degree at most $\Delta$.
-Here $\lambda(G)$ is the operator norm of the adjacency matrix on the
-orthogonal complement of the all-ones vector.
+Write $d=\lambda_1\ge\cdots\ge\lambda_n$ for the adjacency eigenvalues,
+counted with multiplicity, and put $\lambda(G)=\max_{2\le i\le n}|\lambda_i|$.
+Section 2.1 identifies this quantity with the operator norm of $A_G$ on
+zero-sum vectors, or equivalently the norm of $A_G-d\Pi$ on the full space,
+where $\Pi$ is the orthogonal projection onto the constants. Lean checks
+the theorem in both operator norm formulations.
 
 ## Read the proof
 
 | Entry point | What it contains |
 | --- | --- |
 | [Trees.lean](Proofs/Trees.lean) | The definitions of the spectral hypothesis, an embedding and `MainStatement` |
-| [SpanningTrees.lean](Proofs/SpanningTrees.lean) | The theorem `AKSChecks.Trees.alon_krivelevich_sudakov` and its fixed-degree corollary `fixed_degree_conjecture` |
-| [Statement.lean](Checks/Statement.lean) | A separate check of the full statement, with the norm inequality and the edge-preserving permutation written out |
+| [SpanningTrees.lean](Proofs/SpanningTrees.lean) | `AKSChecks.Trees.manuscript_statement` for the centered matrix and `AKSChecks.Trees.alon_krivelevich_sudakov` for the zero-sum formulation |
+| [Statement.lean](Checks/Statement.lean) | Expanded types for both formulations and a dependency check on the main proof |
 | [Guide to the proof](docs/ProofGuide.md) | A section-by-section guide, including the steps where the formal proof uses a different argument |
 
 ## Build and check
@@ -38,10 +45,11 @@ Lean 4.19.0 in [lean-toolchain](lean-toolchain) and Mathlib v4.19.0 in
 locks the exact revisions of Mathlib and its dependencies.
 
 The check builds the proofs with warnings treated as errors and then
-checks the expanded statement. A successful run reports both lines below.
+checks the expanded statements and proof dependencies. A successful run includes the following lines.
 
 ```text
 PROOFS PASS
+ROUTE PASS: 30 required and 8 excluded declarations
 MAIN PASS: AKSChecks.Trees.alon_krivelevich_sudakov
 ```
 
@@ -66,7 +74,8 @@ The [GitHub workflow](.github/workflows/lean.yml) builds the proofs and
 checks the expanded statement on pushes and pull requests. The manual
 workflow has an option to run the axiom audit.
 
-The [audit records](docs/audit/README.md) include the original verification
-log and source hashes for the 211 proof modules. If you add a proof module,
-list it in the library roots in `lakefile.toml` and import it, directly or
-indirectly, from `SpanningTrees`.
+The [audit records](docs/audit/README.md) distinguish the clean build of
+the short proof from the archived verification of the earlier version.
+If you add a proof module, list it in the library roots in
+`lakefile.toml` and import it, directly or indirectly, from
+`SpanningTrees`.

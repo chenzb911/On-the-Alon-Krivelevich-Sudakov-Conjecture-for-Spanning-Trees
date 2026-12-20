@@ -66,11 +66,11 @@ theorem large_threshold (hx : 0 ≤ x) (hy : 0 ≤ y) (hm : m ≤ x+y) (hw : 1 �
     exact add_le_add (mul_le_mul_of_nonneg_right ((le_of_not_ge h).trans h₁) hx)
       (mul_le_mul_of_nonneg_right (le_of_not_ge h) hy)
 
-theorem scale (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : 0 < N)
+theorem scale_reserving_tree (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : 0 < N)
     (hxm : x ≤ m) (hym : y ≤ m) (hm : m ≤ x+y)
     (hz : 1 ≤ z) (hD : z ≤ D) (hN : z*m ≤ N) :
     ∃ t : ℝ, 0 ≤ t ∧ ∀ r : ℝ, 1 ≤ r → r^3 ≤ D →
-      100*Real.log (100*z)*m + 8*(D*x*y/N + Real.sqrt (x*y))*Real.exp t ≤
+      100*Real.log (100*z)*m + 8*(D*x*y/N + Real.sqrt (x*y))*Real.exp t + t*m ≤
         t*(cutConstant*(D*x*y/N+x+y+D/r^2*x+r*y)) := by
   let w := Real.exp (Real.log (100*z)/8)
   obtain ⟨hz',he⟩ := log_scale hz
@@ -104,6 +104,16 @@ theorem scale (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : 0 < N)
     linarith only [hb,hsqrt,hm,hm',hm₁,mul_le_mul_of_nonneg_right hlog hm',
       mul_le_mul_of_nonneg_left he' (show 0 ≤ D*x*y/N + Real.sqrt (x*y) by positivity),
       show 0 ≤ D/r^2*x by positivity,show 0 ≤ r*y by positivity]
+
+theorem scale (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : 0 < N)
+    (hxm : x ≤ m) (hym : y ≤ m) (hm : m ≤ x+y)
+    (hz : 1 ≤ z) (hD : z ≤ D) (hN : z*m ≤ N) :
+    ∃ t : ℝ, 0 ≤ t ∧ ∀ r : ℝ, 1 ≤ r → r^3 ≤ D →
+      100*Real.log (100*z)*m + 8*(D*x*y/N + Real.sqrt (x*y))*Real.exp t ≤
+        t*(cutConstant*(D*x*y/N+x+y+D/r^2*x+r*y)) := by
+  obtain ⟨t,ht,h⟩ := scale_reserving_tree hx hy hn hxm hym hm hz hD hN
+  exact ⟨t,ht,fun r hr hu => (le_add_of_nonneg_right
+    (mul_nonneg ht (hx.trans hxm))).trans (h r hr hu)⟩
 
 end CutTail
 

@@ -64,15 +64,10 @@ abbrev Hist (V : Type*) (n d : ℕ) := Plan.Hist V (Seed n d)
 def play := (plan q U o a F γ r cost).process (fun _ => weight)
 def initial : Hist V n d := (edges q,fun _ => (o,none))
 
-theorem weight_pos (hn : 1 < n) (hd : 0 < d) (b : Seed n d) : 0 < weight b := by
-  have h : (1:ℝ) < n := by exact_mod_cast hn
-  have h' : 0 < 1 - 1/(n:ℝ) := sub_pos.mpr ((div_lt_one (by positivity : (0:ℝ) < n)).mpr h)
-  rcases b with ⟨x,(_|c)⟩ <;> simp only [weight,coin] <;> positivity
-
 theorem play_valid (hn : 1 < n) (hd : 0 < d) (hc : ∀ e, 0 < cost e) :
     (play q U o a F γ r cost).Valid :=
   Plan.valid _ _ (legal q U o a F γ r cost) hc (fun _ => mass (by omega) hd)
-    (fun _ => weight_pos hn hd)
+    (fun _ => positive (by omega))
 
 theorem norm (hn : 0 < n) (hd : 0 < d) :
     let p := play q U o a F γ r cost

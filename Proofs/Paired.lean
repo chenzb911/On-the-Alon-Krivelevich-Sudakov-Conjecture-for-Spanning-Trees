@@ -263,7 +263,6 @@ def factor (h : H) := ∑ a ∈ p.moves h, p.q h a / p.spent h a
 
 structure Valid : Prop where
   wt0 : ∀ x, 0 ≤ p.wt x
-  live : ∀ h, 0 < p.prob (p.cyl h)
   sub : ∀ h, p.good h ⊆ p.cyl h
   pos : ∀ h, 0 < p.remaining h
   terminal : ∀ h, p.rank h = 0 → p.remaining h = 1
@@ -280,60 +279,104 @@ structure Valid : Prop where
 variable {p} (v : p.Valid)
 include v
 
-theorem scale_pos (h : H) : 0 < p.scale h := mul_pos (v.live h) (v.pos h)
-theorem Z_nonneg (h : H) : 0 ≤ p.Z h :=
-  div_nonneg (sum_nonneg fun x _ => v.wt0 x) (scale_pos v h).le
+theorem scale_nonneg (h : H) : 0 ≤ p.scale h :=
+  mul_nonneg (sum_nonneg fun x _ => v.wt0 x) (v.pos h).le
 
-theorem one_step (h : H) (hr : 0 < p.rank h) {M : ℝ} (hm : 0 ≤ M)
-    (hmax : ∀ a ∈ p.moves h, ∀ t ∈ p.next h a, p.Z t ≤ M) :
-    p.Z h ≤ p.factor h * M := by
-  classical
-  apply (div_le_iff₀ (scale_pos v h)).mpr
-  let events (a : A) := (p.next h a).biUnion p.good
-  have hc : ∀ x ∈ p.good h, ∃ a ∈ p.moves h, x ∈ events a := by
-    intro x hx
-    obtain ⟨a, ha, hn⟩ := v.cover h hr x hx
-    exact ⟨a,ha,mem_biUnion.mpr hn⟩
-  apply (union_bound (p.good h) p.wt v.wt0 (p.moves h) events hc).trans
-  unfold factor
-  rw [sum_mul, sum_mul]
+theorem scale_pos (h : H) (hz : 0 < p.Z h) : 0 < p.scale h := by
+  refine (scale_nonneg v h).lt_of_ne ?_
+  intro he
+  simp [Z, ← he] at hz
+
+/-- A null cylinder has no successful mass, including when an unused
+port has weight zero in the ordinary walk. -/
+theorem recover_mass (h : H) : p.prob (p.good h) = p.Z h * p.scale h := by
+  unfold Z
+  by_cases hs : p.scale h = 0
+  · have hz := (mul_eq_zero.mp hs).resolve_right (v.pos h).ne'
+    rw [hs, mul_zero]
+    apply le_antisymm
+    · exact (show p.prob (p.good h) ≤ p.prob (p.cyl h) from
+        sum_le_sum_of_subset_of_nonneg (v.sub h) fun x _ _ => v.wt0 x).trans_eq hz
+    · exact sum_nonneg fun x _ => v.wt0 x
+  exact (div_mul_cancel₀ _ hs).symm
+
+theorem Z_nonneg (h : H) : 0 ≤ p.Z h :=
+  div_nonneg (sum_nonneg fun x _ => v.wt0 x) (scale_nonneg v h)
+
+
+/-- The sum over complete histories with the starting cylinder and the
+remaining edge costs left unnormalised. Each move divides the mass by
+its exponential fee. At the next node the remaining cost has already
+been divided by the move's edge costs. Different partners are counted
+separately even when their success events overlap. -/
+def historySum (p : Process Ω H A) (charge : H → ℝ) : ℕ → H → ℝ
+  | 0, h => if p.rank h = 0 then p.prob (p.good h) else 0
+  | k+1, h => if p.rank h = 0 then p.prob (p.good h) else
+      (∑ a ∈ p.moves h, ∑ t ∈ p.next h a, historySum p charge k t) / Real.exp (charge h)
+
+theorem history_nonneg (charge : H → ℝ) (k : ℕ) (h : H) :
+    0 ≤ p.historySum charge k h := by
+  induction k generalizing h with
+  | zero =>
+    rw [historySum]
+    split
+    · exact sum_nonneg fun x _ => v.wt0 x
+    · exact le_rfl
+  | succ k ih =>
+    rw [historySum]
+    split
+    · exact sum_nonneg fun x _ => v.wt0 x
+    · exact div_nonneg (sum_nonneg fun _ _ => sum_nonneg fun t _ => ih t) (Real.exp_pos _).le
+
+theorem terminal_mass (h : H) (hr : p.rank h = 0) :
+    p.prob (p.good h) ≤ p.scale h := by
+  rw [scale,v.terminal h hr,mul_one]
+  exact sum_le_sum_of_subset_of_nonneg (v.sub h) (fun x _ _ => v.wt0 x)
+
+theorem outgoing (h : H) :
+    (∑ a ∈ p.moves h, ∑ t ∈ p.next h a, p.scale t) ≤ p.factor h * p.scale h := by
+  rw [factor,sum_mul]
   apply sum_le_sum
   intro a ha
-  apply (union_bound (events a) p.wt v.wt0 (p.next h a) p.good
-    (fun _ hx => mem_biUnion.mp hx)).trans
   have hp := v.pay h a ha
-  have hrem := v.pos h
+  have hr := v.pos h
   calc
-    _ ≤ ∑ t ∈ p.next h a, (M * (p.remaining h / p.spent h a)) * p.prob (p.cyl t) := by
-      apply sum_le_sum
-      intro t ht
-      have hZ := (div_le_iff₀ (scale_pos v t)).mp (hmax a ha t ht)
-      rw [scale, v.remove h a ha t ht] at hZ
-      exact hZ.trans (le_of_eq (by ring))
+    _ = ∑ t ∈ p.next h a, p.prob (p.cyl t) * (p.remaining h / p.spent h a) :=
+      sum_congr rfl (fun t ht => by rw [scale,v.remove h a ha t ht])
     _ ≤ _ := by
-      rw [← mul_sum]
-      apply (mul_le_mul_of_nonneg_left (v.matchMass h a ha) (by positivity)).trans
+      rw [← sum_mul]
+      apply (mul_le_mul_of_nonneg_right (v.matchMass h a ha) (by positivity)).trans
       unfold scale
       exact le_of_eq (by ring)
 
-theorem maximizing_step (h : H) (hr : 0 < p.rank h) (hz : 0 < p.Z h) :
-    ∃ a ∈ p.moves h, ∃ t ∈ p.next h a,
-      0 < p.Z t ∧ p.Z h ≤ p.factor h * p.Z t := by
+theorem normalized_histories (charge : H → ℝ)
+    (fee : ∀ z, p.factor z ≤ Real.exp (charge z)) (k : ℕ) (h : H) :
+    p.historySum charge k h ≤ p.scale h := by
+  induction k generalizing h with
+  | zero =>
+    rw [historySum]
+    split
+    · exact terminal_mass v h ‹_›
+    · exact scale_nonneg v h
+  | succ k ih =>
+    rw [historySum]
+    split
+    · exact terminal_mass v h ‹_›
+    rw [div_le_iff₀ (Real.exp_pos _),mul_comm (p.scale h)]
+    exact (sum_le_sum fun _ _ => sum_le_sum fun t _ => ih t).trans
+      ((outgoing v h).trans (mul_le_mul_of_nonneg_right (fee h) (scale_nonneg v h)))
+
+theorem covered (h : H) (hr : 0 < p.rank h) :
+    p.prob (p.good h) ≤ ∑ a ∈ p.moves h, ∑ t ∈ p.next h a, p.prob (p.good t) := by
   classical
-  have hn : (p.good h).Nonempty := by
-    by_contra hempty
-    rw [Z, not_nonempty_iff_eq_empty.mp hempty, prob, sum_empty, zero_div] at hz
-    exact lt_irrefl _ hz
-  obtain ⟨x,hx⟩ := hn
-  obtain ⟨a,ha,t,ht,_⟩ := v.cover h hr x hx
-  let S := (p.moves h).biUnion (p.next h)
-  have hS : S.Nonempty := ⟨t, mem_biUnion.mpr ⟨a,ha,ht⟩⟩
-  obtain ⟨z,hzS,hmax⟩ := exists_max_image S p.Z hS
-  obtain ⟨b,hb,hbz⟩ := mem_biUnion.mp hzS
-  have hle := one_step v h hr (Z_nonneg v z)
-    (fun i hi u hu => hmax u (mem_biUnion.mpr ⟨i,hi,hu⟩))
-  have hnon : 0 ≤ p.factor h := sum_nonneg fun i hi => div_nonneg (v.match0 h i hi) (v.pay h i hi).le
-  exact ⟨b,hb,z,hbz,pos_of_mul_pos_right (hz.trans_le hle) hnon,hle⟩
+  let events (a : A) := (p.next h a).biUnion p.good
+  have hc : ∀ x ∈ p.good h, ∃ a ∈ p.moves h, x ∈ events a := by
+    intro x hx
+    obtain ⟨a,ha,hn⟩ := v.cover h hr x hx
+    exact ⟨a,ha,mem_biUnion.mpr hn⟩
+  apply (union_bound (p.good h) p.wt v.wt0 (p.moves h) events hc).trans
+  exact sum_le_sum fun a _ => union_bound (events a) p.wt v.wt0 (p.next h a) p.good
+    (fun _ hx => mem_biUnion.mp hx)
 
 /-- The set records nonterminal moves. The inductive proof retains their
 order. Strict rank decrease ensures no history is charged twice. -/
@@ -353,43 +396,54 @@ theorem completion_rank {h : H} {S : Finset H} (c : p.Completion h S) :
     · exact le_rfl
     · exact (ih z hs).trans (v.smaller h a ha t ht).le
 
-theorem select_completion (h : H) (hz : 0 < p.Z h) :
-    ∃ S, p.Completion h S ∧ p.Z h ≤ ∏ z ∈ S, p.factor z := by
-  suffices ∀ n : ℕ, ∀ y : H, p.rank y = n → 0 < p.Z y →
-      ∃ S, p.Completion y S ∧ p.Z y ≤ ∏ z ∈ S, p.factor z from
-    this _ h rfl hz
-  intro n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    intro y hyn hy
-    by_cases hstop : p.rank y = 0
-    · refine ⟨∅, .stop y hstop hy, ?_⟩
-      rw [prod_empty, Z, div_le_one (scale_pos v y), scale, v.terminal y hstop, mul_one]
-      exact sum_le_sum_of_subset_of_nonneg (v.sub y) (fun x _ _ => v.wt0 x)
-    have hr := Nat.pos_of_ne_zero hstop
-    obtain ⟨a,ha,t,ht,hz',hle⟩ := maximizing_step v y hr hy
-    have hsmall := v.smaller y a ha t ht
-    obtain ⟨S,hS,hprod⟩ := ih (p.rank t) (hyn ▸ hsmall) t rfl hz'
-    have hnot : y ∉ S := fun hmem => (not_le.mpr hsmall) (completion_rank v hS y hmem)
-    refine ⟨insert y S, .step hr ha ht hy hS, ?_⟩
-    rw [prod_insert hnot]
-    exact hle.trans (mul_le_mul_of_nonneg_left hprod
-      (sum_nonneg fun i hi => div_nonneg (v.match0 y i hi) (v.pay y i hi).le))
+
+/-- Undo the exponential fees along each successful completion. A null
+history has no successful mass and needs no completion hypothesis. -/
+theorem restore_histories (charge : H → ℝ) (k : ℕ) (h : H) (hk : p.rank h ≤ k)
+    (budget : ℝ) (cap : ∀ S, p.Completion h S → ∑ z ∈ S, charge z ≤ budget) :
+    p.prob (p.good h) ≤ Real.exp budget * p.historySum charge k h := by
+  induction k generalizing h budget with
+  | zero =>
+    have hr : p.rank h = 0 := by omega
+    rw [historySum,if_pos hr]
+    rcases (Z_nonneg v h).eq_or_lt with he|hz
+    · rw [recover_mass v h,← he,zero_mul,mul_zero]
+    have hb := cap ∅ (.stop h hr hz)
+    rw [sum_empty] at hb
+    exact le_mul_of_one_le_left (sum_nonneg fun x _ => v.wt0 x) (Real.one_le_exp_iff.mpr hb)
+  | succ k ih =>
+    rcases (Z_nonneg v h).eq_or_lt with he|hz
+    · rw [recover_mass v h,← he,zero_mul]
+      exact mul_nonneg (Real.exp_pos _).le (history_nonneg v _ _ _)
+    rw [historySum]
+    split
+    next hr =>
+      have hb := cap ∅ (.stop h hr hz)
+      rw [sum_empty] at hb
+      exact le_mul_of_one_le_left (sum_nonneg fun x _ => v.wt0 x) (Real.one_le_exp_iff.mpr hb)
+    next hr =>
+      have hpos := Nat.pos_of_ne_zero hr
+      apply (covered v h hpos).trans
+      rw [← mul_div_assoc, mul_div_right_comm,← Real.exp_sub,mul_sum]
+      apply sum_le_sum
+      intro a ha
+      rw [mul_sum]
+      apply sum_le_sum
+      intro t ht
+      have hlt := v.smaller h a ha t ht
+      apply ih t (by omega)
+      intro S hc
+      have hnot : h ∉ S := fun hm => (not_le.mpr hlt) (completion_rank v hc h hm)
+      have hh := cap _ (.step hpos ha ht hz hc)
+      rw [sum_insert hnot] at hh
+      linarith
 
 theorem record_bound (h : H) (charge : H → ℝ) (budget : ℝ)
     (fee : ∀ z, p.factor z ≤ Real.exp (charge z))
     (cap : ∀ S, p.Completion h S → ∑ z ∈ S, charge z ≤ budget) :
     p.prob (p.good h) ≤ Real.exp budget * (p.prob (p.cyl h) * p.remaining h) := by
-  apply (div_le_iff₀ (scale_pos v h)).mp
-  change p.Z h ≤ _
-  rcases (Z_nonneg v h).eq_or_lt with he | hz
-  · rw [← he]; exact (Real.exp_pos _).le
-  obtain ⟨S,hS,hprod⟩ := select_completion v h hz
-  apply hprod.trans
-  apply le_trans _ (Real.exp_le_exp.mpr (cap S hS))
-  rw [Real.exp_sum]
-  exact prod_le_prod (fun z _ => sum_nonneg fun i hi =>
-    div_nonneg (v.match0 z i hi) (v.pay z i hi).le) (fun z _ => fee z)
+  exact (restore_histories v charge (p.rank h) h le_rfl budget cap).trans
+    (mul_le_mul_of_nonneg_left (normalized_histories v charge fee _ h) (Real.exp_pos _).le)
 
 end Process
 end AKSChecks.Paired
