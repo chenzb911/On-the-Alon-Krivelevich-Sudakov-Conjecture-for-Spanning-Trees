@@ -1,5 +1,7 @@
 # On the Alon–Krivelevich–Sudakov Conjecture for Spanning Trees
 
+[Read the paper (PDF)](paper/aks-spanning-trees.pdf) · [LaTeX source](paper/aks-spanning-trees.tex)
+
 This repository contains a Lean 4 formalization of Theorem 1 in the paper
 by Zhengbo Chen and Xiao-Dong Zhang. The proof uses a factorial integral,
 paired exposure on the universal cover, an adaptive coefficient estimate

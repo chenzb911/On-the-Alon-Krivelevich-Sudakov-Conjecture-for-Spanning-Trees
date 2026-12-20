@@ -1,0 +1,1114 @@
+% !TeX program = pdflatex
+% Single-file manuscript. The references are included at the end.
+\documentclass[10pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\newcommand*{\LeanRepositoryURL}{https://github.com/chenzb911/aks-spanning-trees}
+\newcommand*{\LeanRevision}{281faa0951b0c1de74a15b417186998d145f3b43}
+
+\hypersetup{
+  pdftitle={On the Alon--Krivelevich--Sudakov Conjecture for Spanning Trees},
+  pdfauthor={Zhengbo Chen and Xiao-Dong Zhang},
+  pdfsubject={The Alon--Krivelevich--Sudakov conjecture for spanning trees},
+  hypertexnames=false
+}
+
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{auxlemma}{Lemma}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\girth}{girth}
+
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+
+\title{On the Alon--Krivelevich--Sudakov\\
+       Conjecture for Spanning Trees}
+\author{Zhengbo Chen and Xiao-Dong Zhang\\[0.5ex]
+  \small School of Mathematical Sciences, MOE-LSC, SHL-MAC,\\
+  \small Shanghai Jiao Tong University, Shanghai 200240, China\\
+  \small Corresponding author: Xiao-Dong Zhang,
+  \href{mailto:xiaodong@sjtu.edu.cn}{\nolinkurl{xiaodong@sjtu.edu.cn}}}
+\date{}
+
+\begin{document}
+\pagestyle{myheadings}
+\markboth{Z. Chen and X.-D. Zhang}{The Alon--Krivelevich--Sudakov conjecture for spanning trees}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a simple $d$-regular graph on $n$ vertices with $d>0$ and
+adjacency eigenvalues $d=\lambda_1\ge\cdots\ge\lambda_n$.
+Write $\lambda(G)=\max_{2\le i\le n}|\lambda_i|$.
+We prove the conjecture of Alon, Krivelevich and Sudakov on spanning
+trees in pseudorandom graphs. There is an absolute constant $C>0$
+such that, for every integer $\Delta\ge2$, if $d/\lambda(G)\ge C\Delta^4$,
+then $G$ contains every $n$-vertex tree of maximum degree at most
+$\Delta$.
+\end{abstract}
+
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{\abovedisplayskip}
+
+\noindent\textbf{Keywords:} pseudorandom graphs; spanning trees; universality; spectral expansion\par
+\noindent\textbf{2020 MSC Codes:} 05C48, 05C05, 05C50, 05D40\par
+
+\section{Introduction}\label{sec:introduction}
+
+Let $\mathcal T(n,\Delta)$ denote the family of all $n$-vertex trees
+of maximum degree at most $\Delta$. A graph is
+$\mathcal T(n,\Delta)$-universal if it contains every member of
+$\mathcal T(n,\Delta)$ as a subgraph.
+
+Let $G$ be a simple $d$-regular graph on $n$ vertices with
+$d>0$, and let $d=\lambda_1\ge\cdots\ge\lambda_n$ be the
+eigenvalues of its adjacency matrix $A_G$, counted with multiplicity.
+Write
+\[
+ \lambda(G)=\max_{2\le i\le n}|\lambda_i|.
+\]
+We call $G$ an $(n,d,\lambda)$-graph if $\lambda(G)\le\lambda$.
+
+For nearly spanning trees, Alon, Krivelevich and
+Sudakov~\cite[Theorem~1.2]{AKS} proved that, for $\Delta\ge2$ and
+$0<\varepsilon<1/2$, the condition
+\[
+ \frac{d}{\lambda(G)}\ge
+ \frac{160\Delta^{5/2}\log(2/\varepsilon)}{\varepsilon}
+\]
+ensures that $G$ contains every member of
+$\mathcal T(\lfloor(1-\varepsilon)n\rfloor,\Delta)$. Their argument
+uses a rooted version of the Friedman--Pippenger
+theorem~\cite{FriedmanPippenger}. Balogh, Csaba, Pei and
+Samotij~\cite[Theorem~5]{BCPS} reduced the sufficient ratio to
+$\sqrt{8\Delta}/\varepsilon$ (see \cite[Theorem~1.3]{HY}).
+
+Alon, Krivelevich and Sudakov also asked whether a ratio depending
+only on $\Delta$ suffices for spanning trees. We use the formulation
+of \cite[Question~1.1]{HMMP}.
+
+\begin{conjecture}\textup{\cite[Section~6, pp.~642--643]{AKS}}
+For every integer $\Delta\ge2$ there is a constant $C_\Delta>0$
+such that every $(n,d,\lambda)$-graph with $d>0$ and
+$\lambda\le d/C_\Delta$ is $\mathcal T(n,\Delta)$-universal.
+\end{conjecture}
+
+For sufficiently large $n$, Han and Yang~\cite[Theorem~1.4]{HY}
+proved universality under the condition
+$d/\lambda(G)\ge 2\Delta^{5\sqrt{\log n}}$. For fixed $\Delta$,
+Hyde, Morrison, M\"uyesser and Pavez-Sign\'e~\cite[Theorem~1.2]{HMMP}
+reduced the required ratio to $C_\Delta\log^3 n$ using sorting
+networks. Pavez-Sign\'e~\cite[Theorem~4.2]{PS} proved that if $d$ is
+sufficiently large and $d/\lambda(G)\ge C_\Delta$, then $G$ contains
+every tree in $\mathcal T(n,\Delta)$ with at least
+$K_\Delta\lambda(G)n/d$ leaves.
+
+When $\Delta=2$, the conjecture asks for a Hamilton path.
+Following work of Krivelevich and Sudakov~\cite{KS} and Glock,
+Munh\'a Correia and Sudakov~\cite{GMS}, Dragani\'c et
+al.~\cite[Theorem~1.5]{DMMPS} proved that an absolute constant ratio
+suffices for a Hamilton cycle.
+
+We prove the following quantitative form of the conjecture.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C>0$ such that, for every integer
+$\Delta\ge2$, if
+\[
+ \lambda(G)\le d/(C\Delta^4),
+\]
+then $G$ contains every $n$-vertex tree of maximum degree at most
+$\Delta$.
+\end{theorem}
+
+Thus one may take $C_\Delta=C\Delta^4$. We count embeddings in a
+regular spanning subgraph $H$ of $G$ of degree $2D+O(\sqrt D)$.
+The construction in Subsection~\ref{host} controls both $\lambda(H)$
+and the number of cycles through each vertex. We use these bounds
+to estimate the probability that a walk returns to its starting
+vertex with a different lift to the universal cover.
+
+In Section~\ref{sec:preliminaries} we adapt the centred expansion
+and vertex deletion argument of Han and Zhan~\cite[Sections~3.1 and~5.2.2--5.2.3]{HZ}.
+Integration accounts for the ways of extending a partial injection
+to a bijection. To estimate the error in the deletion identity, we
+group the components of a forest into layers and encode their
+intersections by a tree. In Section~\ref{sec:main-proof} we bound
+the resulting sum over legal labelings in two ways. The geometric
+mean of the bounds saves a factor of order $D^{-1/4}$ per edge
+against $O(\Delta)$ choices. This is where the fourth power of
+$\Delta$ enters the proof.
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+\subsection{A regular spanning subgraph}\label{sec:host-statement}
+
+Let $\ind$ be the all-ones vector and put $\Pi=\ind\ind^{\mathsf T}/n$.
+We use counting measure and write $\|\cdot\|$ for the Euclidean
+operator norm. For any $r$-regular graph $J$ on $n$ vertices,
+\[
+ \lambda(J)=\|A_J-r\Pi\|=\bigl\|A_J|_{\ind^\perp}\bigr\|.
+\]
+Indeed, subtracting $r\Pi$ replaces one copy of the eigenvalue $r$
+by $0$ and leaves the restriction to $\ind^\perp$ unchanged.
+Throughout the proof, $C$ denotes an absolute constant whose value
+may change from line to line.
+
+Write $N_s^J(v)$ for the number of simple cycles of length $s$ in $J$
+starting at $v$, counted in both directions. The next lemma is proved
+in Subsection~\ref{host}.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{regular}
+Let $D$ be a sufficiently large integer with
+$\lambda(G)/d\le 1/(100D)$, and put $g=\log_{240D}n$.
+Then $G$ has a $d_H$-regular spanning subgraph $H$ such that
+\[
+ d_H=2D+O(\sqrt D),\qquad \girth(H)>g,\qquad
+ \lambda(H)/d_H\le C/\sqrt D .
+\]
+For every vertex $v$ and every integer $g<s\le n$,
+\[
+ N_s^H(v)\le (CD)^s/n+(C\log D)^s .
+\]
+\end{lemma}
+
+Fix $H$ as in Lemma~\ref{regular} and identify its vertex set with
+$[n]$. Put $P=A_H/d_H$ and $W=P-\Pi$. For a sufficiently large
+absolute constant $C_0$ we have
+\[
+ \max\{\|W\|,2/\sqrt{d_H}\}\le \delta:=C_0/\sqrt D<1.
+\]
+Here $P$ is the transition matrix of the simple random walk on $H$.
+
+\subsection{The embedding integral and the deletion identity}\label{deletion}
+
+Fix $T\in\mathcal T(n,\Delta)$ and write $\Emb(T,H)$ for the set
+of adjacency-preserving bijections from $V(T)$ to $[n]$.
+A \emph{piece} is an injection $f:V(S)\to[n]$ for a nontrivial
+subtree $S$ of $T$, with weight
+$w(f)=n^{-1}\prod_{uv\in E(S)}W_{f(u)f(v)}$.
+A family $L$ is compatible if both its domains and its images are
+pairwise disjoint. Denote their respective unions by
+$D_L,Y_L$, and set $w(L)=\prod_{f\in L}w(f)$. For $A\subseteq V(T)$
+and $B\subseteq[n]$ let
+\[
+ F_A(s;B)=\sum_{L:\,D_L\subseteq A,\,Y_L\cap B=\varnothing}
+                w(L)s^{|A\setminus D_L|},\qquad F_A(s)=F_A(s;\varnothing),
+\]
+summing over compatible families, including the empty one.
+
+\begin{auxlemma}\label{lem:integral}
+The number of embeddings satisfies
+\begin{equation}\label{integral}
+ \int_0^\infty e^{-t}F_{V(T)}(t/n)\,dt
+ =n^{-n}\sum_{\pi:V(T)\overset{\sim}{\to}[n]}
+   \prod_{uv\in E(T)}(1+nW_{\pi(u)\pi(v)})
+ =\frac{|\Emb(T,H)|}{n d_H^{n-1}} .
+\end{equation}
+\end{auxlemma}
+\begin{proof}
+Expand the product over edge sets of $T$. Fix a forest with $v$
+incident vertices and $q$ nontrivial components, and an injection
+on those vertices. Its $v-q$ edges give a factor $n^{v-q}$ in the
+expansion. On the left,
+$\int_0^\infty e^{-t}t^{n-v}\,dt=(n-v)!$ counts the extensions to a
+bijection and $n^{-q}n^{-(n-v)}=n^{-n}n^{v-q}$. The last equality
+uses $1+nW_{ij}=nP_{ij}$.
+\end{proof}
+
+\begin{lemma}\label{peel}
+For $x\in A$, suppressing the argument $s$, we have
+\[
+ F_A=sF_{A\setminus\{x\}}+\sum_{x\in U\subseteq A}k_{x,U}F_{A\setminus U}.
+\]
+Here $k_{x,U}$ sums $(-1)^{q-1}\prod_f w(f)$ over sequences of
+layers with $q$ pieces in all, for all $q\ge1$. The domains partition
+$U$. Each layer is a nonempty set of pieces with disjoint images.
+The first is a single piece covering $x$. The image of each later piece
+meets the union of the images in the preceding layer. With $a=1/16$, the condition
+$\sum_{U\ni x}|k_{x,U}|a^{-|U|}\le1$ for every $x$ implies that $T$ embeds in $H$.
+\end{lemma}
+\begin{proof}
+A family leaving $x$ uncovered contributes to $sF_{A\setminus\{x\}}$.
+If $f$ covers $x$, the remaining sum is $F_{A\setminus D_{\{f\}}}(s;Y_{\{f\}})$.
+To remove the forbidden set, iterate
+\[
+ F_A(s;B)=\sum_{L:\,D_L\subseteq A}(-1)^{|L|}w(L)F_{A\setminus D_L}(s;Y_L),
+\]
+where each piece of $L$ must meet $B$ in its image. This is inclusion--exclusion
+within each compatible family, marking any subset of the pieces meeting $B$.
+A family with $b$ pieces meeting $B$ therefore has multiplier $(1-1)^b$.
+Each nonempty choice gives the next layer and removes its domain.
+The empty choice ends the iteration with no forbidden labels.
+
+For $s\ge2a$, induction from $F_\varnothing=1$ gives
+$F_A/F_{A\setminus\{x\}}\ge s-a\ge a$. Indeed, deleting the vertices
+of $U\setminus\{x\}$ in turn bounds the error from $s$ by
+$\sum_U|k_{x,U}|a^{1-|U|}\le a$. For $0\le s\le2a$ a second induction gives
+\[
+ |F_A|\le (s+a)^{|A|-1}
+  \left(s+\sum_U |k_{x,U}|(s+a)^{1-|U|}\right)\le (s+a)^{|A|}.
+\]
+Multiplying the first set of ratio bounds along a deletion order gives
+$F_{V(T)}(s)\ge(s-a)^n$ for $s\ge2a$. By Lemma~\ref{lem:integral}, the integral in \eqref{integral}
+is therefore at least
+\[
+ \int_{2an}^\infty e^{-t}(t/n-2a)^n\,dt-(3a)^n
+ =e^{-2an}n!/n^n-(3a)^n>0
+\]
+by $n!\ge(n/e)^n$ and $e^{-1-2a}>3a$.
+\end{proof}
+
+\subsection{The tree of identifications}\label{sec:layers}
+
+Fix $x\in U$ and the $q$ domain trees in a term of $k_{x,U}$.
+They have $m$ edges and $v=m+q\le\min\{n,2m\}$ vertices in all.
+Order the vertices of each tree. In each piece after the first,
+identify the first vertex whose label occurs in the preceding layer
+with its unique partner there. Mark all earlier vertices of that
+piece. The partners give a rooted tree on the pieces, recovering
+their layers by depth. Gluing at one vertex per attachment gives
+a tree $Q$ with $m$ edges. Discard choices identifying two vertices
+in one layer.
+
+Each identification class is a chain. Each occurrence has at most one
+predecessor, and two successors would lie in one layer. Thus $u\in V(Q)$
+occurs once per layer in an interval $[l_u,r_u]$. Only the first
+occurrence can be marked, since all later ones were chosen for
+identification. With $\epsilon_u$ its mark indicator put
+\[
+ I_u=[2l_u-\epsilon_u,2r_u+1]\cap\mathbb Z,\qquad b_u=|I_u|.
+\]
+An edge from layer $i$ has index $j=2i$, in both endpoint intervals.
+A labeling $y:V(Q)\to[n]$ is \emph{legal} if $y_u\ne y_v$ whenever
+$u\ne v$ and $I_u\cap I_v\ne\varnothing$. Put
+\[
+ \mathcal S(Q)=\sum_{y\ \mathrm{legal}}\prod_{uv\in E(Q)}W_{y_u y_v},
+ \qquad \mathcal D=\prod_S\prod_{z\in V(S)}\deg_S(z)! ,
+\]
+where $S$ ranges over the original domain trees.
+
+\begin{auxlemma}\label{lem:identifications}
+For fixed identification choices, the contribution to $k_{x,U}$ is
+$(-1)^{q-1}n^{-q}\mathcal S(Q)$. There are at most
+$v^{q-1}\prod_S |V(S)|\le q!\,\mathrm e^v2^v$ choices.
+\end{auxlemma}
+\begin{proof}
+Even indices enforce injectivity within layers. For $r_u<l_v$,
+the intervals meet exactly when $l_v=r_u+1$ and $\epsilon_v=1$.
+This forbids precisely the earlier matches excluded by the choice
+of the identified vertex. Thus the legal labelings recover exactly
+the layer sequences with these choices. Each piece contributes
+a factor $n^{-1}$, and the edges of $Q$ retain their weights.
+
+The first piece is determined by $x$. Each other piece has at most
+$|V(S)|$ choices for the identified vertex and at most $v$ for its
+partner. The bound follows from $v^q/q!\le\mathrm e^v$ and
+$\prod_S |V(S)|\le 2^v$.
+\end{proof}
+
+\subsection{Two complementary estimates}\label{sec:two}
+
+Root $Q$ at $o$. At each vertex order the child edges of each index
+in a separate list. An edge $e$ has index $j$, position $p_e$ in a list
+of size $a_e$, and height $r$, the maximum length of a downward path
+starting with $e$. Each list belongs to one original vertex, so
+$\prod_e a_e\le \mathrm e^m\prod_e p_e\le \mathrm e^m\mathcal D$ by $a^a\le \mathrm e^a a!$.
+
+Since each occurrence contributes two indices and at most one mark,
+$\sum_u b_u\le3v\le6m$. For $j\in\mathbb Z$ put
+\[
+ m_j=\#\{u:j\in I_u\},\qquad M_j=\min\{n,\textstyle\sum_i 2^{-|i-j|}m_i\},
+ \qquad w_{jr}=\max\{\delta^{2r},M_j/n\}\quad(r\ge0).
+\]
+Smoothing the counts $m_j$ lets us change indices along a path.
+We have $\sum_j M_j\le18m$, $M_i\le2^{|i-j|}M_j$ and $w_{j0}=1$.
+Give each edge of index $j$ and height $r$ the two factors
+\[
+ \gamma_e=\gamma_{jr}=\sqrt{w_{jr}/w_{j,r-1}},\qquad
+ \tau_e=\tau_{jr}=\delta/\gamma_{jr}.
+\]
+Both lie in $[\delta,1]$. For an edge set $I$ write
+$\gamma(I)=\prod_{e\in I}\gamma_e$. If $I$ is a downward path of
+length $k$ starting with $\gamma_e<1$, then $w_{j,r-1}=\delta^{2r-2}$
+and $k\le r$, whence
+\begin{equation}\label{budget}
+ \gamma(I)\ge\gamma_e\delta^{k-1}\ge\max\{\delta^k,\sqrt{M_j/n}\}.
+\end{equation}
+As $\delta^{2r}$ crosses $M_j/n$, the pair of factors changes from
+$(\delta,1)$ to $(1,\delta)$, with at most one intermediate height
+to preserve \eqref{budget}.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{key}
+For every tree $Q$ obtained in Subsection~\ref{sec:layers},
+\[
+ |\mathcal S(Q)|\le nC^m\mathcal D
+ \min\left\{\prod_e\gamma_e,\prod_e\tau_e\right\}.
+\]
+In particular, $|\mathcal S(Q)|\le nC^m\mathcal D\,\delta^{m/2}$.
+\end{lemma}
+
+\section{The proof of the main theorem}\label{sec:main-proof}
+
+Subsections~\ref{sec:short} and~\ref{sec:heights} prove the two
+bounds in Lemma~\ref{key}. In Subsection~\ref{sec:transfer} we sum
+over components and apply Lemma~\ref{peel} to prove Theorem~\ref{main}.
+We prove Lemma~\ref{regular} in Subsection~\ref{host}.
+
+\subsection{A Steiner multicut expansion on the universal cover}\label{sec:short}
+
+\subsubsection{Projected and lifted labels}
+
+Fix a root label and order all neighbourhoods. On each edge away from
+$o$ a fair coin chooses between a local step with a uniform neighbour
+index and a fresh uniform label. All trials are independent. Put
+$\sigma=(-1)^{\#\{\text{uniform steps}\}}$. Since $\|W\|<1$, $H$ is
+connected. Reserve a copy of its universal cover, the $d_H$-regular tree,
+for each vertex of $Q$. At the root and after each uniform step use
+a fixed lift of the label in the current vertex's own copy. Local steps
+lift uniquely by the neighbourhood bijection. The lifted kernel
+$\widetilde P$ on the disjoint union has norm at most $2/\sqrt{d_H}\le\delta$.
+Indeed, summing over children has norm at most $\sqrt{d_H}$ by disjointness,
+and adjacency adds its transpose.
+We \emph{reduce} a walk by successively cancelling immediate reversals.
+Within a copy, two lifts agree exactly when the projected walk
+between them reduces to the empty walk.
+
+\begin{lemma}\label{cut}
+For each forbidden equality $y_u=y_v$ with $I_u\cap I_v\ne\varnothing$
+and $u\ne v$, specify the path $[u,v]$ if the lifts agree and the
+subtree $[o,u]\cup[o,v]$ otherwise. An edge set meeting all specified
+subtrees is a \emph{Steiner multicut}, or simply a \emph{cut}. Put $C_*=\sum_{S\ {\rm cut}}(-1)^{|S|}$.
+The sum of products of edge weights over legal extensions of the root label is
+$2^m\E[\sigma C_*]$.
+
+If $C_*\ne0$, some cut $S$ has the following property. Call the components
+of $Q-S$ blocks, rooted at the block $B_0$ of $o$. Each edge $e$ lies in
+a specified subtree meeting $S$ just once, on an edge from the block
+containing the parent of $e$ to a child block.
+\end{lemma}
+\begin{proof}
+A path is missed precisely when its endpoints are in the same block.
+A union of two root paths is missed precisely when both endpoints
+remain in $B_0$. Thus a cut is equivalent to legality in projections
+in $B_0$ and in lifts in every other block. The empty-set term in
+$2^m\E[\sigma C_*]$ gives the desired sum by expanding $W=P-\Pi$.
+
+Fix a nonempty edge set $S$ and a deepest edge $s\in S$. Expose
+all trials outside the branch starting with $s$ and fix the coins
+strictly below $s$. The descendants form one block. For any starting
+lift there, the probability of legality in lifts is the same. Indeed,
+the local components occupy distinct copies, and within each the test
+depends only on equalities in a branching walk on a vertex-transitive
+tree. The other blocks are unchanged. Hence the two coin outcomes
+on $s$ give the same probability of a cut and opposite signs.
+
+Scan edges in postorder, removing an edge from the cut whenever possible.
+Choose a minimal output $S$ with nonzero signed sum of inputs.
+An input $S\cup T'$, with $T'$ disjoint from $S$, gives this output
+exactly when each $s\in S$ has a specified subtree meeting $S$ only
+at $s$ and avoiding all members of $T'$ scanned after $s$. Indeed,
+earlier extra edges have already been removed when $s$ is tested.
+In particular, every $e\notin S$ lies in a specified subtree meeting
+$S$ only at some earlier $s$. Otherwise toggling $e$ would affect none
+of these tests, pairing all inputs with opposite signs.
+Postorder excludes $s$ being an ancestor of $e$, so connectedness places
+$e$ in the parent block of $s$. For $e\in S$ use minimality.
+\end{proof}
+
+\subsubsection{Returns with distinct lifts}
+
+\begin{auxlemma}\label{lem:return}
+From any vertex $x$ of $H$, a simple random walk of length $k\ge1$
+returns to $x$ with nonempty reduction with probability at most
+\[
+ C^k\bigl(n^{-1}+n^{-1/2}\delta^{k/2}\bigr).
+\]
+\end{auxlemma}
+\begin{proof}
+Record a length-$k$ walk from $x$ by pushing steps on a stack and
+popping on reversal. For a prescribed reduced walk of length $h$,
+an operation string fixes which $h$ pushes survive. Those pushes and
+the $(k-h)/2$ pops are forced, and summing over the other pushes costs
+at most one. The probability of this reduction is thus at most
+$2^k d_H^{-(k+h)/2}$ after summing over strings.
+
+For a nonempty reduced return, delete the simple cycle of length $s$
+ending at the first repeated vertex. The remaining walk is closed and
+may backtrack. There are $d_H^{h-s}(P^{h-s})_{xx}$ possible remaining walks
+and at most $(h-s+1)\max_y N_s^H(y)$ ways to reinsert the cycle.
+Since $\girth(H)>g$, we have $s>g$ and $n<(240D)^s$. Thus
+Lemma~\ref{regular} and $\log D/D\le\sqrt{\delta/(240D)}$ for
+large $D$ give
+\[
+ d_H^{-s}\max_y N_s^H(y)\le C^s(n^{-1}+n^{-1/2}\delta^{s/2}).
+\]
+Using $(P^j)_{xx}\le n^{-1}+\delta^j$ for $j\ge0$ and
+$2/\sqrt{d_H}\le\delta$, we bound the probability for fixed $h,s$ by
+\[
+ C^k\delta^{k-h}(P^{h-s})_{xx}d_H^{-s}\max_y N_s^H(y)
+ \le C^k\delta^{k-h}(n^{-1}+\delta^{h-s})
+                 (n^{-1}+n^{-1/2}\delta^{s/2}).
+\]
+Summing over $1\le h\le k$ and $3\le s\le\min\{h,n\}$ with $s>g$,
+and using $k-s/2\ge k/2$, proves the bound.
+\end{proof}
+
+\begin{auxlemma}\label{lem:fork}
+Let $I$ be the union of two downward paths with distinct endpoints
+and the same first edge $e$, where $\gamma_e<1$. Condition on the
+trials in a connected subtree containing $o$ and meeting $I$ only
+at its initial vertex. The probability that the endpoints have
+equal projections and unequal lifts is at most $C^{|I|}\gamma(I)$.
+\end{auxlemma}
+\begin{proof}
+Expose the common stem and fix the coins on both arms. If either
+arm has a uniform step, the projections agree with probability $1/n$.
+Otherwise, by symmetry of $P$, traversing one arm and then the
+reverse of the other preserves the product of the step probabilities.
+When the projections agree, this walk is closed and its reduction is
+nonempty precisely when the terminal lifts differ.
+
+Let $a,b$ be the arm lengths, one of which may be zero. Applying
+\eqref{budget} to both paths and then to the longer one alone gives
+\[
+ \gamma(I)\ge\max\{1/n,n^{-1/2}\delta^{\min(a,b)}\},
+\]
+since $M_j\ge1$ for the index $j$ of $e$ and the product on the
+common stem is at most one. Apply Lemma~\ref{lem:return} with
+$k=a+b$ and use $\min(a,b)\le(a+b)/2$.
+\end{proof}
+
+\subsubsection{Exposing two paths at a time}
+
+\begin{lemma}\label{expose}
+For every root label, $\Pr(C_*\ne0)\le C^m\mathcal D\prod_e\gamma_e$.
+\end{lemma}
+\begin{proof}
+For a given cut expose a connected subtree from $o$. An edge to an unexposed
+child of an exposed vertex is on the frontier. Break all ties by a
+fixed order. Take a frontier edge with $\gamma_e=1$ singly whenever
+possible. Otherwise take a frontier edge $e$ for which the block $B$
+of its parent has greatest depth in the contracted tree.
+Compare projections from $B_0$ and lifts from other blocks.
+
+\emph{Constructing a record.}
+Given a realization with $C_*\ne0$, fix a cut as in Lemma~\ref{cut}.
+Whenever $\gamma_e<1$, choose a witnessing subtree for $e$.
+It is contained in $B$ and a single child block, since it meets the
+cut on just the edge joining them. Denote its conflicting pair by $u,v$.
+A witness with unequal lifts contains $o$, so then $B=B_0$.
+At least one endpoint lies below $e$. If both do, their lifts must
+differ, since $[u,v]$ then avoids $e$. Expose in this case the union
+of their paths from the parent of $e$ as a \emph{fork}. Otherwise
+expose the path to the lower endpoint as a \emph{segment}. The other
+endpoint is already exposed or is reached by a second segment from
+the frontier. In the latter case its starting vertex lies on $[u,v]$,
+hence in $B$ or a child block, and so in $B$ by maximal depth.
+The two segments lie in disjoint unexplored subtrees. All segments
+and forks start with $\gamma<1$. The matched labels agree
+in the coordinates of $B$ because unequal lifts require $B=B_0$.
+
+Record the cut and the partition into singletons, segments and forks
+with marked fork endpoints, leaving the partners of segments unspecified.
+Each part has a unique initial edge, since a fork has $e$ in its stem.
+There are at most $C^m$ records. Each edge specifies its kind, whether
+it continues the part entering its parent, and two bits for cut
+membership and an endpoint mark.
+
+\emph{Bounding a fixed record.}
+Run the frontier rule under the original product law, without
+conditioning on the choice of record. The rule selects the first
+part. For a segment, branch \emph{before} sampling over all partners
+defined below. Each history specifies only past choices and exposed
+trials, so unexposed trials remain independent. Discard histories
+inconsistent with the record. Require only the indicated matches,
+intersection of the matched intervals and legality within each block
+in its own coordinates. Every outcome with $C_*\ne0$ succeeds for
+some record and history.
+
+For a fork $I$ the required match has equal projections and unequal
+lifts, so Lemma~\ref{lem:fork} bounds its conditional probability
+by $C^{|I|}\gamma(I)$.
+
+For each segment $I$ of length $k_I$, initial index $j_I$ and initial
+list size $a_I$, let $t_I$ sum $b_u$ over vertices entered and put
+$c_I=2^{4t_I}a_I\gamma(I)$. A partner $J$ is a different unexposed segment
+starting on the frontier from $B$ or an exposed target in $B$ or its children.
+Its terminal interval must meet that of $I$. Count each target label
+in $B$'s coordinates once, using its first eligible occurrence, since
+later moves use no information about this choice. For a target put
+$k_J=t_J=0$, $a_J=c_J=1$ and take $j_J$ in the intersection.
+Write $x_I,x_J$ for the starting labels in $B$'s coordinates,
+using the target label for a fixed match. With $\ell=k_I+k_J$,
+the conditional probability of equality alone is
+\[
+ q_{IJ}=K_{B,\ell}(x_I,x_J),\qquad
+ K_{B,\ell}=
+ \begin{cases}
+ ((P+\Pi)/2)^\ell=\Pi+(W/2)^\ell,&B=B_0,\\
+ (\widetilde P/2)^\ell,&B\ne B_0.
+ \end{cases}
+\]
+This follows by symmetry and independence. For a match in lifts
+any uniform step on a segment puts its endpoint in a fresh copy,
+precluding equality. Thus all $\ell$ steps must be local, giving
+the factor $2^{-\ell}$.
+
+Put $A_I=\sum_J q_{IJ}/(c_Ic_J)$ at a first segment $I$. Divide the
+conditional mass of each matching extension via $J$ by $c_Ic_J e^{A_I}$.
+Even counting overlapping choices separately, the new outgoing mass
+is at most $A_Ie^{-A_I}\le1$. Divide fork transitions by their bounds
+and leave singletons unchanged. The resulting masses $\widehat p(\mathcal H)$
+of complete histories sum to at most one. The original mass of a
+successful history $\mathcal H$ is the probability of its coins and labels,
+\[
+ p(\mathcal H)=\widehat p(\mathcal H)\exp\Big(\sum_{I\ {\rm first}} A_I\Big)
+ \prod_{I\ {\rm segment}}c_I
+ \prod_{I\ {\rm fork}} \big(C^{|I|}\gamma(I)\big).
+\]
+Sum over successful histories, allowing repetitions of an outcome. Since
+$\sum_I t_I\le6m$ and $\prod_I a_I\le e^m\mathcal D$, it remains
+to bound the exponent by $O(m)$ along each successful history.
+
+\emph{Summing over partners.}
+Fix a successful history and use its final labels throughout. This
+also controls the alternatives to every chosen partner, since all
+candidate starting labels were exposed when that choice was made.
+Let $Z_{B,h}$ consist of the labels in $B$ and
+its children at vertices whose intervals contain $h$, in $B$'s coordinates.
+For $U_{B,j}=\sum_h2^{-|h-j|}\ind_{Z_{B,h}}$ we have
+$\|U_{B,j}\|_1\le3M_j$ and $\sum_{B,j}\|U_{B,j}\|_2^2=O(m)$,
+since $|Z_{B,h}|\le m_h\le n$, $U_{B,j}\le3$ and each occurrence
+counts for at most two blocks. Thus
+$\sum_{B,j}\|U_{B,j}\|_1\le6\sum_u b_u$.
+With $j=j_I$ and $b=|j-j_J|\le t_I+t_J$ by overlapping intervals,
+\eqref{budget} and $M_{j_J}\ge2^{-b}M_j$ give
+\[
+ (c_Ic_J)^{-1}\le
+ \frac{2^{-\ell-b}}{a_Ia_J}\min\{\delta^{-\ell},n/M_j\}.
+\]
+Indeed $4(t_I+t_J)\ge\ell+3b/2$, and a fixed target has
+$1\ge\sqrt{M_{j_J}/n}$. For fixed $B,j$ let $\mathcal I$ be the first
+segments from $B$ of index $j$, and $\mathcal J(I,\ell)$ the available
+partners of length $\ell-k_I$. With $\ind_x$ a point mass,
+\[
+ \sum_{J\in\mathcal J(I,\ell)}
+ \frac{2^{-|j-j_J|}}{a_J}\ind_{x_J}\le U_{B,j}\quad(I\in\mathcal I),
+ \qquad \sum_{I\in\mathcal I}\frac{\ind_{x_I}}{a_I}\le U_{B,j}.
+\]
+Indeed legality in $B$ determines a parent from its index and label.
+Each list of size $a$ supplies at most $a$ starts. For $\ell=k_I$
+only distinct fixed targets occur. By entrywise nonnegativity the two
+bounds give $\sum_{I\in\mathcal I}A_I$ at most
+\[
+ \sum_{\ell\ge1}2^{-\ell}\min\{\delta^{-\ell},n/M_j\}
+ \langle U_{B,j},K_{B,\ell}U_{B,j}\rangle
+ \le \|U_{B,j}\|_2^2+9\ind_{\{B=B_0\}}M_j .
+\]
+Indeed, the nonconstant part of the root kernel and the entire lifted
+kernel have norm at most $\delta^\ell$, while the constant part costs
+$\|U_{B_0,j}\|_1^2/M_j\le9M_j$. Summing gives $O(m)$, as required.
+The $C^m$ choices of record are absorbed into the constant.
+\end{proof}
+
+\begin{proof}[Proof of the first bound in Lemma~\ref{key}]
+Since $|C_*|\le2^m$, Lemmas~\ref{cut} and~\ref{expose} give
+$|\mathcal S(Q)|\le nC^m\mathcal D\prod_e\gamma_e$ after summing
+over the $n$ possible root labels.
+\end{proof}
+
+\subsection{An adaptive coefficient estimate}\label{sec:heights}
+
+\subsubsection{Local variables for the labeling constraints}
+
+For a polynomial in one variable put $\Lambda f=f(0)+f'(0)$. In
+several variables we use the product of these functionals. A monomial
+then contributes one if it is squarefree and zero otherwise.
+
+\begin{auxlemma}\label{lem:coefficient}
+For every polynomial $f$ in one variable and every $R>0$,
+\begin{equation}\label{radius}
+ |\Lambda f|\le (R^{-1}+R/4)\max_{|z|=R}|f(z)|.
+\end{equation}
+\end{auxlemma}
+\begin{proof}
+For nonconstant $f$, normalize the maximum to one. Schwarz--Pick applied to $f(Rz)$
+bounds the left side by $u+(1-u^2)/R\le R^{-1}+R/4$, with $u=|f(0)|$.
+The constant case follows from $R^{-1}+R/4\ge1$.
+\end{proof}
+
+We may fix the variables successively at maximizing points, choosing
+each radius after the previous evaluations. At each step apply
+Lemma~\ref{lem:coefficient} to the polynomial obtained by applying $\Lambda$ in
+the remaining variables. Radius two costs nothing.
+
+Give $u$ with label $x$ the factor $\psi_u(x)=\prod_{i\in I_u}Z_{i,x}$.
+This tests legality by squarefreeness. For each edge of index $j$,
+height $r$ and position $p$ with parent label $x$ insert also
+$\xi_{j,r,p,x}$. In a legal labeling $j,x$ determine the parent and
+$p$ determines the edge, so the extra variables preserve the test.
+
+\subsubsection{The recursion on rooted subtrees}
+
+Give $o$ a fictitious incoming edge in one of its original layers.
+Group descendant trees by isomorphism preserving the incoming index,
+intervals, edge indices and the orders in the lists. Only the parent
+records the position of the incoming edge. A type $t$ has incoming
+index $j$ and height $r$ measured from its parent. If its root
+has $a$ children of types $t_e$, define, for a large absolute $L$,
+\[
+ g_t(x)=L^{-a-1}\psi_t(x)
+ \prod_{e=(i,u,p)}\frac{\xi_{i,u,p,x} A_{t_e}(x)}p,\qquad
+ A_t=Wg_t/\tau_{jr},
+\]
+where $\psi_t$ is the root factor and the product uses the index, height
+and position of each child edge. Expanding from the full type $t_0$ gives
+\begin{equation}\label{recover}
+ \mathcal S(Q)=L^{2m+1}\Big(\prod_e p_e\tau_e\Big)
+             \Lambda\Big(\sum_x g_{t_0}(x)\Big)
+\end{equation}
+with the product over actual edges. Indeed, each edge contributes
+$W_{xy}/(p_e\tau_e)$ times its extra variable. The exponent of $L$
+counts the $m+1$ vertices and their $m$ children in all.
+
+\subsubsection{Choice of radii}
+
+\begin{lemma}\label{messages}
+One can choose the radii in \eqref{recover} with total cost $\exp(O(m))$
+so that $|g_{t_0}(x)|\le1$ at every allowed evaluation.
+\end{lemma}
+\begin{proof}
+For the set $\mathcal T_{jr}$ of distinct types with indices $j,r$,
+put $B_{jr}=\sum_{t\in\mathcal T_{jr}}|g_t|^2$ and
+$C_{jr}=\sum_{t\in\mathcal T_{jr}}|A_t|^2$.
+Fix the $Z$ variables on circles of radius two, then in increasing
+order of height use
+\[
+ R_{j,r,p,x}=\min\{2,p\,2^{-r/2}/\sqrt{C_{jr}(x)}\}
+\]
+for $\xi_{j,r,p,x}$, taking two when the denominator vanishes.
+Only lower heights enter $C_{jr}$. At a fixed position $p$ of
+index $j$, set $U_{jr}=\min\{4C_{jr},2^{-r}\}$ pointwise. Then
+\[
+ \sum_{r\ge1}\sum_{t\in\mathcal T_{jr}}
+ \left|\frac{\xi_{j,r,p,x}A_t(x)}p\right|^2
+ \le\sum_{r\ge1}U_{jr}(x)\le1,
+\]
+where unused variables may be added since $\Lambda 1=1$.
+We prove by induction that
+\begin{equation}\label{norms}
+ 16\|B_{jr}\|_\infty\le2^{-r},\qquad
+ 16\|B_{jr}\|_1\le n4^{-r}w_{j,r-1},\qquad
+ 16\|C_{jr}\|_1\le n4^{-r}w_{jr}.
+\end{equation}
+The last bound follows from the second by summing
+$\|A_t\|_2^2\le(\delta/\tau_{jr})^2\|g_t\|_2^2
+=(w_{jr}/w_{j,r-1})\|g_t\|_2^2$ over the types in $\mathcal T_{jr}$.
+
+Every original layer at the root of a type contributes an incident
+edge. Thus its interval has size at most $3(a+1)$ and
+$|\psi_t|^2\le64^{a+1}$. A leaf has interval $[j,j+1]$ or
+$[j-1,j+1]$, so $B_{j1}\le128/L^2$, proving the base case.
+At height $r+1$,
+the root interval containing $j$, the child counts at its even indices
+and the position of a distinguished tallest child have at most $C^{a+1}$
+choices, since the counts form a weak composition of $a$ into at most
+$a+1$ parts. These data and the ordered child types determine the type.
+Allowing independent choices of child types in each position can only
+increase the sum of squared products. The distinguished child has
+height $r$ and some index $i$, so this sum is at most $U_{ir}$, as
+all other positions cost at most one. By induction
+\[
+ \|U_{ir}\|_\infty\le2^{-r},\qquad
+ \|U_{ir}\|_1\le n4^{-r}2^{3(a+1)}w_{jr}/4 ,
+\]
+using $|i-j|\le3(a+1)$. Multiplying by $(64C/L^2)^{a+1}$ and summing
+over $a\ge1$ proves both bounds for $B_{j,r+1}$, taking $L$ large
+enough that $\sum_{a\ge1}(512C/L^2)^{a+1}\le1/32$.
+
+If $w_{jr}>M_j/n$ then $\tau_{jr}=1$. The absolute row sums of $W$
+are at most two, so the triangle inequality in $\ell^2$ over types
+gives $C_{jr}(x)\le4\|B_{jr}\|_\infty\le 2^{-r}/4$ in this case. Hence $R<2$ requires
+$w_{jr}=M_j/n$. Such a variable costs at most
+$2/R^2=2^{r+1}C_{jr}(x)/p^2$ in logarithm by \eqref{radius}.
+Summing by \eqref{norms} costs $O(\sum_{j,r,p}M_j2^{-r}/p^2)=O(m)$.
+The pointwise bound in \eqref{norms} proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of the second bound in Lemma~\ref{key}]
+By \eqref{recover}, Lemma~\ref{messages} and $\prod_e p_e\le\mathcal D$,
+\[
+ |\mathcal S(Q)|\le nC^m\mathcal D\prod_e\tau_e .
+\]
+Taking the geometric mean with the first bound and using
+$\gamma_e\tau_e=\delta$ gives the factor $\delta^{m/2}$.
+\end{proof}
+
+\subsection{The deletion criterion and the proof of Theorem~\ref{main}}\label{sec:transfer}
+
+\begin{auxlemma}\label{lem:ordered}
+For each $x\in V(T)$ and $j\ge1$, the sum of
+$\prod_{z\in V(S)}\deg_S(z)!$ over all $j$-edge subtrees $S$ of $T$
+that contain $x$ is at most $(8\Delta)^j$.
+\end{auxlemma}
+\begin{proof}
+Root each subtree at $x$. Replacing the degree factorials by
+factorials of the child counts costs at most $2^j$, since
+$k+1\le2^k$ at each nonroot vertex with $k$ children.
+The remaining weight counts orderings of the children. The contour
+walk gives at most $4^j$ plane shapes, each with at most $\Delta^j$
+placements in $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $D=\lceil A\Delta^4\rceil$ for a sufficiently large absolute
+constant $A$ and set $C=100(A+1)$ in Theorem~\ref{main}. Then
+$\lambda(G)/d\le1/(100D)$, so Lemma~\ref{regular} applies.
+Fix $x\in V(T)$ and put $a=1/16$ as in Lemma~\ref{peel}.
+
+For $q$ fixed domain trees with $m$ edges and $v=m+q$ vertices in all,
+Lemmas~\ref{lem:identifications} and~\ref{key} bound the total
+contribution to $|k_{x,U}|a^{-v}$ by
+\[
+ q!\,\mathrm e^v2^v n^{-q}a^{-v}\,nC_1^m\mathcal D\,\delta^{m/2}
+ \le n^{1-q}q!(C_2\sqrt\delta)^m\mathcal D,
+\]
+where $C_1,C_2$ are absolute constants and $v\le2m$.
+
+Put $h=\sum_{j\ge1}(K\Delta\sqrt\delta)^j$ with $K=8C_2$.
+By Lemma~\ref{lem:ordered}, the component containing $x$ contributes
+at most $h$. Summing over a root gives
+at most $nh$ for each other component. We sum over ordered choices for these $q-1$ components,
+drop the disjointness condition and divide by $(q-1)!$, as in
+\cite[Section~5.2.2]{HZ}. This gives
+\[
+ \sum_{U\ni x}|k_{x,U}|a^{-|U|}
+ \le\sum_{q\ge1}\frac{n^{1-q}q!}{(q-1)!}h(nh)^{q-1}=\sum_{q\ge1}qh^q.
+\]
+Since $\Delta\sqrt\delta\le\sqrt{C_0}A^{-1/4}$, we may choose $A$
+so that $h\le1/4$. Then $\sum_{q\ge1}qh^q=h/(1-h)^2<1$.
+Lemma~\ref{peel} gives an embedding of $T$ in $H\subseteq G$.
+\end{proof}
+
+\subsection{Proof of the regular spanning subgraph lemma}\label{host}
+
+\subsubsection{Weighted sampling}
+
+Assume the hypotheses of Lemma~\ref{regular} and put $g=\log_{240D}n$.
+Since $\operatorname{tr}(A_G^2)=nd$, we have
+$\lambda(G)^2\ge d(n-d)/(n-1)\ge1$ and $d\ge100D$. Independently
+keep each edge in either direction with probability $p=D/d$ each,
+discarding it otherwise. Let $M$ be the directed adjacency matrix
+and $B$ the underlying graph. We exclude short cycles as in
+Benjamini, Fr\k{a}czyk and Kun~\cite{BFK} and use slowly varying
+weights to control the degrees.
+
+\begin{lemma}\label{tilt}
+Let $\mathcal C$ consist of the simple cycles in $G$ of length at
+most $g$. Define
+\[
+ f_v=\left(1-\frac{|d_v^+-D|+|d_v^--D|}{100\sqrt D}\right)_+,\qquad
+ Z(U,\mathcal A)=\E\left[\prod_{v\in U} f_v
+                  \prod_{C\in\mathcal A}\ind_{\{C\not\subseteq B\}}\right],
+\]
+where $d_v^\pm$ are the out- and in-degrees, $U\subseteq V(G)$ and
+$\mathcal A\subseteq\mathcal C$. Then $Z(U,\mathcal A)\ge e^{-2n}$.
+Under the resulting normalized law, any $s$ prescribed edges
+belong to $B$ with probability at most $(8p)^s$.
+\end{lemma}
+\begin{proof}
+Since $(A_G^s)_{vv}\le d^s/n+\lambda(G)^s$ and $(240D)^s\le n$ for
+$s\le g$, we have for every $v$
+\begin{equation}\label{smallcycles}
+ \sum_{3\le s\le g}(8p)^s(A_G^s)_{vv}
+ \le\sum_{s\ge3}(30^{-s}+0.08^s)<0.01 .
+\end{equation}
+For $U=\varnothing$ exclude the cycles successively. Forcing one
+cycle can only decrease the probability of avoiding earlier ones,
+as all other edges retain their law. Hence
+$Z(\varnothing,\mathcal A)\ge\prod_{C\in\mathcal A}(1-(2p)^{|C|})\ge e^{-n}$
+by \eqref{smallcycles} summed over vertices and $1-u\ge e^{-2u}$
+for $0\le u\le1/2$.
+
+We prove $Z(U,\mathcal A)\ge\tfrac12 Z(U\setminus\{u\},\mathcal A)$
+for $u\in U$ by induction on $|U|$, uniformly in $\mathcal A$.
+At each stage, including $U=\varnothing$, this gives the edge bound.
+Deleting all endpoint factors costs at most $2^{2s}$ in normalization.
+Forcing the edges leaves the other vertex factors unchanged and can
+only decrease the cycle indicators, giving $2^{2s}(2p)^s$.
+
+For $v\notin U$ put $\mathcal A'=\{C\in\mathcal A:v\notin C\}$.
+Write $\E_*$ for expectation under the law with weights $(U,\mathcal A')$.
+By induction and \eqref{smallcycles} the probability that some omitted
+cycle occurs under this law is at most $0.01$. For either direction write
+$d_v^\pm-D=\sum_{e\ni v}(X_e-p)$ with $X_e$ the corresponding arc
+indicator. Deleting the opposite endpoint factor bounds
+$\E_*[(X_e-p)^2]$ by $2p$. For distinct incident edges fix all other
+trials under the original product law. Each trial affects only its
+own opposite endpoint factor $f_u$ (one if absent), since no remaining
+cycle contains $v$. Changing the trial alters the sum of absolute
+deviations by at most two. Averaging over that trial alone gives
+\[
+ |\E[(X_e-p)f_u]|=p\,|\E[f_u\mid X_e=1]-\E f_u|
+ \le 2p/(100\sqrt D).
+\]
+The two averages multiply since the opposite endpoints differ.
+Deleting both factors costs at most four in normalization, so
+$\E_*[(d_v^\pm-D)^2]\le2dp+4d(d-1)(2p/(100\sqrt D))^2\le3D$.
+Thus $\E_*(1-f_v)\le2\sqrt3/100$. Restoring the omitted cycles gives
+\[
+ Z(U\cup\{v\},\mathcal A)\ge(1-0.01-2\sqrt3/100)Z(U,\mathcal A')
+ \ge\tfrac12 Z(U,\mathcal A).
+\]
+This proves the induction and gives $Z(U,\mathcal A)\ge2^{-n}e^{-n}$.
+\end{proof}
+
+\subsubsection{Cycle counts and the operator norm}
+
+Now take all factors and exclusions. Then $B$ has girth greater than
+$g$ and $|d_v^\pm-D|\le100\sqrt D$. Weighting increases any event
+probability by a factor of at most $e^{2n}$. All $o(1)$ terms are
+uniform in $n$ as $D\to\infty$.
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{sample}
+With positive probability $\|M-D\Pi\|\le C\sqrt D$ and, simultaneously,
+for every vertex $v$ and every integer $g<s\le n$,
+\begin{equation}\label{cycles}
+ N_s^B(v)\le (CD)^s/n+(C\log D)^s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Cycle counts.}
+Put $k=\lceil\log D\rceil$. By Lemma~\ref{tilt},
+$\E[(N_s^B(v))^k]\le\sum (8p)^{|\bigcup_i E(C_i)|}$, where the sum
+is over ordered $k$-tuples of simple $s$-cycles in $G$ starting at $v$. For a fixed union $Q'$ of previous cycles, the
+sum of the factors for new edges is at most $(T_1^s)_{vv}$ with
+$T_1=8pA_G+A_{Q'}$, since each cycle uses its edges once.
+For $E=T_1-8D\Pi$ we have
+$\|E\|\le 0.08+2k\le3k$ by the maximum degree of $Q'$. In
+$T_1^s-E^s=\sum_{i=0}^{s-1}T_1^i(8D\Pi)E^{s-1-i}$ both $T_1$ and $E$ have
+absolute row and column sums at most $16D+2k$. Each diagonal entry
+of the difference is thus at most $s(8D/n)(16D+2k)^{s-1}$ in modulus,
+giving
+$(T_1^s)_{vv}\le(CD)^s/n+(3k)^s$. The moment is at most the $k$th
+power of this bound. Since $ks\ge(\log n)/2$ for $s>g$ and large $D$,
+increasing $C$ in \eqref{cycles} gives failure probability at most
+$n^{-5}$ per pair $v,s$ by Markov's inequality.
+
+\emph{Cuts.}
+For $e_N(X,Y)=\ind_X^{\mathsf T}N\ind_Y$, $x=|X|$, $y=|Y|$, we claim
+that with probability $1-o(1)$, simultaneously for all $X,Y$,
+\begin{equation}\label{discrepancy}
+ e_M(X,Y)\le A\bigl(Dxy/n+x+y+
+          D^{1/3}(x^{1/3}y^{2/3}+x^{2/3}y^{1/3})\bigr)
+\end{equation}
+for a large absolute $A$. We check both $M$ and its transpose with
+$1\le x\le y$.
+A cut of size $t$ requires $t$ distinct underlying edges, even for
+overlapping sets. Choosing arcs and using Lemma~\ref{tilt} gives
+\[
+ \Pr(e_M(X,Y)\ge t)\le(8e\mu/t)^t,\qquad
+ \mu=p\,e_{A_G}(X,Y)\le Dxy/n+\sqrt{xy}.
+\]
+Put $u=Dx/y$, $z=\min(D,n/y)$ and take $t$ the ceiling of the right
+side of \eqref{discrepancy}. If $u\le\sqrt z$, then
+$\mu/y\le u/z+\sqrt{u/z}\le2z^{-1/4}$ and $t\ge Ay$.
+Otherwise $t\ge A\max\{\mu,yz^{1/6}\}$ since the term
+$D^{1/3}x^{1/3}y^{2/3}$ equals $yu^{1/3}$. Even for $\lceil t/2\rceil$
+arcs the respective probability bounds are
+\[
+ (32e/(Az^{1/4}))^{Ay/2}\quad\text{and}\quad (16e/A)^{Ayz^{1/6}/2}.
+\]
+Both are at most $\exp(-cAy\log(ez))$ for large $A$.
+For $y>n/D$ this absorbs the $\exp(O(y\log(en/y)))$ choices at each $y$.
+
+For $y\le n/D$ it suffices to consider connected $B[X\cup Y]$.
+Otherwise apply the bound in each component, transposing if necessary
+as both sizes are at most $n/D$, and sum using H\"older for the mixed terms.
+A violation forces a cycle, so $2y>g$. Specify a spanning tree of
+$X\cup Y$ on $h\le2y$ vertices and their memberships in $X,Y$.
+There are at most $n C^h d^{h-1}$ choices by rooting, ordering and
+placing the tree in $G$. The probability bound $(8p)^{h-1}$ for its
+edges cancels the factor $d^{h-1}$ up to $(8D)^{h-1}$. At least
+$\lceil t/2\rceil$ further arcs are needed off the tree. The same
+tail factor multiplies this cost by applying Lemma~\ref{tilt} to
+the union of the two edge sets. Thus the sum is bounded by
+$\sum_{2y>g} n(CD)^{2y}\exp(-cAy\log(eD))=o(1)$, since
+$n<(240D)^{2y}$.
+
+\emph{Operator norm.}
+We use the Kahn--Szemer\'edi light and heavy pairs argument
+as in \cite[Section~6]{CGJ}.
+Take a $1/4$-net of the real unit sphere of size at most $9^n$.
+For net vectors $f,h$ group the nonzero coordinates into $X_a,Y_b$
+according to $\sqrt n|f_i|\in[a,2a)$, $\sqrt n|h_j|\in[b,2b)$,
+with dyadic $a,b$. Write $s_a=a^2|X_a|/n$, $t_b=b^2|Y_b|/n$,
+so each sequence sums to at most one. Put $c_{ij}=f_ih_j$ on pairs with $ab\le\sqrt D$ and zero elsewhere.
+Before weighting the light part of $f^{\mathsf T}(M-pA_G)h$ is a sum of
+independent centred terms, one per edge $ij$ of $G$. For
+$Z_{ij}=c_{ij}M_{ij}+c_{ji}M_{ji}$ we have
+$|Z_{ij}-\E Z_{ij}|\le8\sqrt D/n$ and
+$\E Z_{ij}^2=p(c_{ij}^2+c_{ji}^2)$ by exclusivity. The bound on $\mu$
+therefore bounds the total variance by
+\[
+ \frac{16}n\sum_{ab\le\sqrt D}(Ds_at_b+ab\sqrt{s_at_b})=O(D/n).
+\]
+Indeed, at each fixed product $ab$, Cauchy--Schwarz gives
+$\sum\sqrt{s_at_b}\le1$. Bernstein's inequality at $L\sqrt D$ gives
+failure probability at most $e^{-10n}$ for large absolute $L$,
+enough for both nets and the factor $e^{2n}$, since
+$9^{2n}e^{-10n}e^{2n}=o(1)$.
+
+For $ab>\sqrt D$, both $N=M,pA_G$ satisfy \eqref{discrepancy}
+and have row and column sums at most $2D$, by the weights for $M$
+and the bound on $\mu$ for $pA_G$. With $r=\max(a/b,b/a)$ we get
+\[
+ \frac{ab}n e_N(X_a,Y_b)\le C\left(\sqrt D\,s_at_b+
+ (s_a+t_b)\min\{r+(Dr)^{1/3},D/r\}\right).
+\]
+The density term gives $Ds_at_b/(ab)\le\sqrt D\,s_at_b$. For one of
+the mixed terms, substitution gives
+\[
+ \frac{ab}{n} D^{1/3}|X_a|^{1/3}|Y_b|^{2/3}
+ =(Da/b)^{1/3}s_a^{1/3}t_b^{2/3}\le(Dr)^{1/3}(s_a+t_b).
+\]
+For the alternative $D/r$, use just the row bound if $a\ge b$
+and the column bound otherwise. For fixed $a$ the
+minimum sums to $O(\sqrt D)$ over dyadic $b$ by splitting at
+$r=\sqrt D$, and likewise with $a,b$ reversed. This bounds the heavy
+contribution by $O(\sqrt D)$. Passing from net to sphere costs a
+factor two, and $\|pA_G-D\Pi\|\le1/100$. All failure probabilities
+sum to less than one for large $D$.
+\end{proof}
+
+\subsubsection{A regular factor}
+
+\begin{proof}[Proof of Lemma~\ref{regular}]
+Fix an outcome from Lemma~\ref{sample}. For some $\xi=O(D^{-1/2})$
+all row and column sums differ from $D$ by at most $\xi D$ and
+$\|M-D\Pi\|\le\xi D$. To obtain row and column sums
+$a=\lfloor(1-3\xi)D\rfloor$ by deletion, send flow from the source
+to each row and from each column to the sink with capacity $a$, using
+unit capacities on the arcs from rows to columns. By integral max-flow
+min-cut it suffices that $e_M(X,Y^c)\ge a(x-y)$ for all $X,Y$,
+the rows and columns on the source side.
+Assume $x>y$ and $x+y\le n$, transposing and replacing $(X,Y)$ by
+$(Y^c,X^c)$ if necessary. With $w=y/(x+y)$ the row bound and
+$e_M(X,Y)\le D(xy/(x+y)+\xi x)$ give
+\[
+ \frac{e_M(X,Y^c)-a(x-y)}{D(x+y)}
+ \ge w^2+\xi(1-4w)\ge\xi-4\xi^2\ge0 .
+\]
+The deleted matrix has maximum row and column sums at most
+$(1+\xi)D-a=O(\sqrt D)$, so its norm is $O(\sqrt D)$.
+No edge occurs in both directions. Adding the retained matrix to
+its transpose therefore gives a simple spanning subgraph $H$ of $B$
+with $d_H=2a=2D+O(\sqrt D)$ and
+$\lambda(H)=\|A_H-d_H\Pi\|=O(\sqrt D)$. Hence $\lambda(H)/d_H=O(D^{-1/2})$.
+Finally, $\girth(H)\ge\girth(B)>g$ and $N_s^H(v)\le N_s^B(v)$,
+so \eqref{cycles} gives the required cycle bound.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\section*{Formal verification}
+
+We have formalized the proof of Theorem~\ref{main} in Lean~4 using
+Mathlib. The \href{\LeanRepositoryURL/blob/\LeanRevision/Checks/Statement.lean}{formal statements}
+use the two equivalent operator norm formulations of the spectral
+hypothesis given in Subsection~\ref{sec:host-statement}.
+The source files, build instructions and a
+\href{\LeanRepositoryURL/blob/\LeanRevision/docs/ProofGuide.md}{guide to the proof}
+are available at \expandafter\url\expandafter{\LeanRepositoryURL}
+(commit~\href{\LeanRepositoryURL/tree/\LeanRevision}{\texttt{281faa0}}).
+
+\Needspace{6\baselineskip}
+\section*{Acknowledgements}
+
+This work was supported in part by the National Natural Science
+Foundation of China under Grants 12371354 and W2521102, the
+Montenegrin--Chinese Science and Technology Cooperation Project
+under Grant 4-3, and the Science and Technology Commission of
+Shanghai Municipality under Grant 25LN3200600.
+
+\section*{Data availability statement}
+
+No external dataset is required to verify the proofs in this article.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKS}
+Alon,~N., Krivelevich,~M. and Sudakov,~B. (2007)
+\href{https://doi.org/10.1007/s00493-007-2182-z}{Embedding nearly-spanning bounded degree trees}.
+\emph{Combinatorica} \textbf{27}(6) 629--644.
+
+\bibitem{BCPS}
+Balogh,~J., Csaba,~B., Pei,~M. and Samotij,~W. (2010)
+\href{https://doi.org/10.37236/278}{Large bounded degree trees in expanding graphs}.
+\emph{Electron. J. Combin.} \textbf{17}(1) R6.
+
+\bibitem{BFK}
+Benjamini,~I., Fr\k{a}czyk,~M. and Kun,~G. (2022)
+\href{https://doi.org/10.1007/s11856-022-2446-8}{Expander spanning subgraphs with large girth}.
+\emph{Israel J. Math.} \textbf{251} 156--172.
+
+\bibitem{CGJ}
+Cook,~N.~A., Goldstein,~L. and Johnson,~T. (2018)
+\href{https://doi.org/10.1214/17-AOP1180}{Size biased couplings and the spectral gap for random regular graphs}.
+\emph{Ann. Probab.} \textbf{46}(1) 72--125.
+
+\bibitem{DMMPS}
+Dragani\'c,~N., Montgomery,~R., Munh\'a Correia,~D., Pokrovskiy,~A. and Sudakov,~B. (2026)
+\href{https://doi.org/10.1017/fmp.2026.10039}{Hamiltonicity of expanders: optimal bounds and applications}.
+\emph{Forum Math. Pi} \textbf{14} e23.
+
+\bibitem{FriedmanPippenger}
+Friedman,~J. and Pippenger,~N. (1987)
+\href{https://doi.org/10.1007/BF02579202}{Expanding graphs contain all small trees}.
+\emph{Combinatorica} \textbf{7}(1) 71--76.
+
+\bibitem{GMS}
+Glock,~S., Munh\'a Correia,~D. and Sudakov,~B. (2024)
+\href{https://doi.org/10.1016/j.aim.2024.109984}{Hamilton cycles in pseudorandom graphs}.
+\emph{Adv. Math.} \textbf{458} (Part B) 109984.
+
+\bibitem{HY}
+Han,~J. and Yang,~D. (2023)
+Spanning trees in sparse expanders.
+\href{https://arxiv.org/abs/2211.04758v2}{arXiv:2211.04758v2}.
+
+\bibitem{HZ}
+Han,~J. and Zhan,~F. (2026)
+Universality thresholds in random graphs via polynomial transfer.
+\href{https://arxiv.org/abs/2612.26620v1}{arXiv:2612.26620v1}.
+
+\bibitem{HMMP}
+Hyde,~J., Morrison,~N., M\"uyesser,~A. and Pavez-Sign\'e,~M. (2025)
+\href{https://doi.org/10.1090/proc/17139}{Spanning trees in pseudorandom graphs via sorting networks}.
+\emph{Proc. Amer. Math. Soc.} \textbf{153}(6) 2353--2367.
+
+\bibitem{KS}
+Krivelevich,~M. and Sudakov,~B. (2003)
+\href{https://doi.org/10.1002/jgt.10065}{Sparse pseudo-random graphs are Hamiltonian}.
+\emph{J. Graph Theory} \textbf{42}(1) 17--33.
+
+\bibitem{PS}
+Pavez-Sign\'e,~M. (2023)
+Spanning trees in the square of pseudorandom graphs.
+\href{https://arxiv.org/abs/2307.00322v2}{arXiv:2307.00322v2}.
+
+\end{thebibliography}
+\end{document}
